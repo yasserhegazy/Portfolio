@@ -6,7 +6,6 @@ import Projects from '@/components/Projects';
 import AIWorkflow from '@/components/AIWorkflow';
 import Skills from '@/components/Skills';
 import Education from '@/components/Education';
-import GithubStats from '@/components/GithubStats';
 import Contact from '@/components/Contact';
 
 export default function Home() {
@@ -20,7 +19,6 @@ export default function Home() {
       <AIWorkflow />
       <Skills />
       <Education />
-      <GithubStats />
       <Contact />
     </>
   );

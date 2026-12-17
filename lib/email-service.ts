@@ -56,13 +56,13 @@ export class ResendEmailService implements EmailService {
       });
 
       if (error) {
-        console.error('Resend error:', error);
+        console.error('Resend error:', error.name);
         return { success: false, error: error.message };
       }
 
       return { success: true };
     } catch (err) {
-      console.error('Email send error:', err);
+      console.error('Email send error');
       return {
         success: false,
         error: err instanceof Error ? err.message : 'Unknown error',

@@ -1,69 +1,27 @@
-import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono, Space_Grotesk, IBM_Plex_Sans_Arabic } from 'next/font/google';
+import JsonLd from '@/components/JsonLd';
+import { Geist, Geist_Mono } from 'next/font/google';
+import { IBM_Plex_Sans_Arabic } from 'next/font/google';
 import './globals.css';
-import { LanguageProvider } from '@/contexts/LanguageContext';
-import { ThemeProvider } from '@/contexts/ThemeContext';
+import Providers from '@/components/ui/Providers';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
-import ScrollProgress from '@/components/ui/ScrollProgress';
-import PageLoader from '@/components/ui/PageLoader';
-import SmartCursor from '@/components/ui/SmartCursor';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-display',
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-});
+const GeistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans', display: 'swap' });
+const GeistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap', preload: false });
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic'],
   variable: '--font-arabic',
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '600'],
   display: 'swap',
+  preload: false,
 });
 
-const SITE_TITLE = 'Yasser Hegazy | Applied AI Engineer & Backend-First Full-Stack';
-const SITE_DESC =
-  'Applied AI Engineer and backend-first software engineer building reliable AI products for 1,000+ daily users — RAG, multi-agent systems, FastAPI, Laravel, and Next.js. Open to full-time roles.';
+// Runs before paint: dark by default, saved choice wins; also restores lang/dir.
+const themeScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');var l=t==='light'?'light':'dark';d.classList.add(l);d.classList.remove(l==='light'?'dark':'light');var g=localStorage.getItem('language');if(g==='ar'||g==='en'){d.lang=g;d.dir=g==='ar'?'rtl':'ltr';}}catch(e){}})();`;
 
-export const metadata: Metadata = {
-  title: SITE_TITLE,
-  description: SITE_DESC,
-  keywords: ['Applied AI Engineer', 'AI Engineer', 'Backend Engineer', 'Full-Stack Engineer', 'RAG', 'Multi-Agent Systems', 'LangGraph', 'LangChain', 'FastAPI', 'Python', 'Laravel', 'Next.js', 'AI Infrastructure', 'WAKIB', 'Yasser Hegazy'],
-  authors: [{ name: 'Yasser Hegazy' }],
-  creator: 'Yasser Hegazy',
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://yasserhegazy.com',
-    title: SITE_TITLE,
-    description: SITE_DESC,
-    siteName: 'Yasser Hegazy Portfolio',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: SITE_TITLE,
-    description: SITE_DESC,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export { siteMetadata as metadata } from '@/lib/seo';
 
 export default function RootLayout({
   children,
@@ -71,23 +29,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${plexArabic.variable}`}>
+    <html
+      lang="en"
+      dir="ltr"
+      className={`dark ${GeistSans.variable} ${GeistMono.variable} ${plexArabic.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="font-sans antialiased">
-        <ThemeProvider>
-          <LanguageProvider>
-            <PageLoader />
-            <ScrollProgress />
-            <SmartCursor />
-            <div className="min-h-screen flex flex-col">
-              <Navbar />
-              <main className="flex-grow">
-                {children}
-              </main>
-              <Footer />
-              <FloatingActions />
-            </div>
-          </LanguageProvider>
-        </ThemeProvider>
+        <JsonLd />
+        <Providers>
+          <div className="min-h-screen flex flex-col">
+            <Navbar />
+            <main className="flex-grow">{children}</main>
+            <Footer />
+            <FloatingActions />
+          </div>
+        </Providers>
       </body>
     </html>
   );

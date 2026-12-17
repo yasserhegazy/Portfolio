@@ -213,3 +213,14 @@ Inspiration principles (not copies) come from brittanychiang.com, antfu.me, raun
 **Certifications:** the top 3 are chosen from the current list in `en.ts`, preferring cloud and AI.
 
 **Decisions locked. Nothing is pending from the user, except approving the logos at review.**
+
+---
+
+# Part 5: Polish pass (follow-up commits on the same PR, after the PR opens)
+All six approved. Each one honours reduced motion, and none loop.
+1. **WAKIB pipeline draws itself on scroll.** SVG stroke-dashoffset, run once.
+2. **Spotlight border on Work cards.** A teal radial border follows the pointer. Fine pointers only, uses CSS variables (no React state per mouse move).
+3. **Portrait treatment.** A subtle teal duotone frame plus a soft gradient behind it. Static.
+4. **Oversized hero name.** Editorial scale, `clamp()` up to about 96px, tight tracking. The headline must stay at 2 lines or fewer and the CTAs visible at 375px.
+5. **Fine grain.** A fixed, `pointer-events-none` pseudo-element at about 3% opacity. Dark theme only.
+6. **Experience rows expand smoothly** using height-auto animation; the teal metric gives a brief accent pulse on open (one pulse, no loop).
