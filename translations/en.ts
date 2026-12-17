@@ -395,14 +395,14 @@ export const en = {
     items: [
       {
         quote:
-          'He approached engineering problems with a product-first mindset, proactively identifying bottlenecks, proposing practical architectural improvements, and delivering reliable solutions ahead of schedule.',
+          'Rather than simply executing tasks, he approached engineering problems with a product-first mindset.',
         name: 'Eng. Ahmed Ramahi',
         role: 'CEO & Founder',
         company: 'ALIF Ventures',
       },
       {
         quote:
-          'His recommendations were grounded in actual usage and billing data, rather than generic best practices. A knowledgeable, thorough and commercially minded AWS and cloud infrastructure specialist.',
+          'His recommendations were grounded in actual usage and billing data, rather than generic best practices.',
         name: 'Lee Lin Liew',
         role: 'Client',
         company: 'DogLibre / Tech for Good',

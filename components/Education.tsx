@@ -1,93 +1,51 @@
 'use client';
 
+import React from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations';
-import { motion, useReducedMotion } from 'framer-motion';
-import { GraduationCap, Calendar, Users, BookOpen } from 'lucide-react';
-import SectionHeader from '@/components/ui/SectionHeader';
-import Panel from '@/components/ui/Panel';
+import CertDisclosure from '@/components/skills/CertDisclosure';
 
+/** Right column of the Skills section: degree, project, certifications. */
 export default function Education() {
   const { language } = useLanguage();
-  const t = translations[language];
-  const reduce = useReducedMotion();
+  const t = translations[language].education;
 
   return (
-    <section id="education" className="relative section-padding bg-surface">
-      <div className="container-custom">
-        <SectionHeader index="07" command="cat credentials.md" title={t.education.title} subtitle={t.education.subtitle} />
+    <aside aria-labelledby="education-heading" className="lg:border-s lg:border-border lg:ps-10">
+      <h3 id="education-heading" className="text-sm font-medium text-muted">
+        {t.title}
+      </h3>
 
-        {/* Degree */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.5 }}
-          className="panel p-6 md:p-8 mb-8"
-        >
-          <div className="flex items-start gap-4 mb-6">
-            <span className="grid place-items-center w-12 h-12 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)] shrink-0">
-              <GraduationCap className="w-6 h-6 text-primary-500" />
-            </span>
-            <div className="flex-1">
-              <h3 className="text-xl font-bold text-foreground mb-1">{t.education.degree}</h3>
-              <p className="font-mono text-sm text-primary-text mb-2">{t.education.university}</p>
-              <div className="flex items-center gap-1.5 text-xs text-muted font-mono mb-4">
-                <Calendar className="w-3.5 h-3.5" />
-                {t.education.period}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <span className="tech-chip border-[var(--signal-ok)]/40 text-[var(--signal-ok)]">
-                  {t.education.gpa}
-                </span>
-                <span className="tech-chip border-primary-500/40 text-primary-text">
-                  ★ {t.education.achievement}
-                </span>
-              </div>
-            </div>
-          </div>
+      <p className="mt-4 text-xl font-semibold tracking-tight text-foreground text-balance">{t.degree}</p>
+      <p className="mt-1 text-[15px] text-foreground">{t.university}</p>
+      <p className="tabular mt-1 text-sm text-muted">{t.period}</p>
 
-          <p className="text-sm md:text-base text-muted leading-relaxed mb-6">
-            {t.education.description}
-          </p>
+      <p className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="tabular font-mono text-2xl font-medium text-accent">{t.gpa}</span>
+        <span className="text-sm text-muted">{t.rank}</span>
+      </p>
 
-          <div className="panel-elevated p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <BookOpen className="w-4 h-4 text-primary-500" />
-              <h4 className="font-semibold text-sm text-foreground">{t.education.activitiesTitle}</h4>
-            </div>
-            <p className="text-sm text-muted leading-relaxed">{t.education.activities}</p>
-          </div>
-        </motion.div>
+      <div className="mt-8">
+        <p className="text-[15px] font-medium text-foreground">{t.project.title}</p>
+        <p className="mt-1 max-w-body text-sm leading-relaxed text-muted">{t.project.description}</p>
+      </div>
 
-        {/* Leadership & Engagement */}
-        <div className="mb-3 flex items-center gap-2">
-          <Users className="w-4 h-4 text-primary-500" />
-          <h3 className="font-mono text-sm text-primary-text">{`// ${t.education.engagementTitle}`}</h3>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
-          {t.education.engagement.map((item, i) => (
-            <Panel key={item.title} delay={(i % 3) * 0.06} interactive className="!p-5">
-              <p className="font-semibold text-sm text-foreground mb-1.5 leading-snug">{item.title}</p>
-              <p className="text-xs text-muted leading-relaxed">{item.description}</p>
-            </Panel>
+      <div className="mt-8">
+        <h4 className="text-sm font-medium text-muted">{t.certsTitle}</h4>
+        <ul className="mt-3 space-y-3">
+          {t.certs.map((c) => (
+            <li key={c.title} className="text-sm leading-snug text-foreground">
+              {c.title}
+              <span className="mt-0.5 block text-[13px] text-muted">
+                {c.issuer} · <span className="tabular">{c.date}</span>
+              </span>
+            </li>
           ))}
-        </div>
-
-        {/* Certifications */}
-        <h3 className="font-mono text-sm text-primary-text mb-4">{`// ${t.education.certificationsTitle}`}</h3>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {t.education.certifications.map((cert, i) => (
-            <Panel key={cert.title} delay={(i % 3) * 0.06} interactive className="!p-5">
-              <p className="font-semibold text-sm text-foreground mb-3 leading-snug">{cert.title}</p>
-              <div className="flex items-center justify-between">
-                <span className="tech-chip">{cert.issuer}</span>
-                <span className="mono-label">{cert.date}</span>
-              </div>
-            </Panel>
-          ))}
+        </ul>
+        <div className="mt-4">
+          <CertDisclosure label={t.moreLabel} certs={t.moreCerts} />
         </div>
       </div>
-    </section>
+    </aside>
   );
 }

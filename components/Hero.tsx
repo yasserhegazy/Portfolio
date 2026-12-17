@@ -1,160 +1,85 @@
 'use client';
 
+import Image from 'next/image';
+import { Linkedin, Github, Mail, Download } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Download, Mail, Terminal } from 'lucide-react';
-import TypeWriter from '@/components/ui/TypeWriter';
-import SystemGraphMount from '@/components/three/SystemGraphMount';
+import Container from '@/components/ui/Container';
+import Button from '@/components/ui/Button';
+import Reveal from '@/components/ui/Reveal';
+import ProofStrip from '@/components/hero/ProofStrip';
+
+const LINKEDIN = 'https://www.linkedin.com/in/yasser-hegazy/';
+const GITHUB = 'https://github.com/yasserhegazy';
+const EMAIL = 'mailto:yasseranahegazy@gmail.com';
+
+const iconLink =
+  'inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition-colors duration-200 ease-out hover:border-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 export default function Hero() {
   const { language } = useLanguage();
-  const t = translations[language];
-  const reduce = useReducedMotion();
-
-  const scrollToSection = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const reveal = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 20 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay },
-        };
+  const h = translations[language].hero;
 
   return (
-    <section
-      id="home"
-      className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-16 lg:pt-32"
-    >
-      {/* blueprint grid + atmospheric glows */}
-      <div className="absolute inset-0 -z-10 grid-bg opacity-70" aria-hidden />
-      <div
-        className="absolute -z-10 top-1/4 -left-32 w-[36rem] h-[36rem] rounded-full blur-3xl opacity-20"
-        style={{ background: 'radial-gradient(circle, var(--primary-500) 0%, transparent 65%)' }}
-        aria-hidden
-      />
-      <div
-        className="absolute -z-10 bottom-0 right-0 w-[42rem] h-[42rem] rounded-full blur-3xl opacity-15"
-        style={{ background: 'radial-gradient(circle, var(--accent-500) 0%, transparent 62%)' }}
-        aria-hidden
-      />
+    <section id="home" aria-labelledby="hero-name" className="pt-10 pb-14 md:pt-20 md:pb-20">
+      <Container>
+        <div className="grid grid-cols-12 items-center gap-x-10 gap-y-6">
+          <Reveal className="relative col-span-5 aspect-[4/5] w-28 overflow-hidden rounded-card border border-border bg-surface sm:w-36 md:order-2 md:col-span-5 md:w-full">
+            <Image
+              src="/images/profile.jpg"
+              alt={h.portraitAlt}
+              fill
+              priority
+              sizes="(min-width: 1120px) 440px, (min-width: 768px) 40vw, 144px"
+              className="object-cover"
+            />
+          </Reveal>
 
-      <div
-        className="absolute inset-y-10 -right-28 z-0 w-[125%] sm:w-[110%] lg:right-0 lg:w-[68%] opacity-35 sm:opacity-45 lg:opacity-90 pointer-events-none lg:pointer-events-auto"
-        aria-label="Interactive portfolio systems console"
-      >
-        <SystemGraphMount mode="hero" />
-      </div>
-
-      <div
-        className="absolute inset-y-0 left-0 z-[1] w-full lg:w-[85%] pointer-events-none"
-        style={{
-          background:
-            'linear-gradient(90deg, var(--background) 0%, var(--background) 65%, transparent 100%)',
-        }}
-        aria-hidden
-      />
-
-      <div className="container-custom relative z-10 w-full">
-        <div className="max-w-2xl lg:max-w-[38rem]">
-          <motion.div {...reveal(0)} className="flex items-center gap-3 mb-5">
-            <span className="font-mono text-sm text-primary-500">00</span>
-            <span className="h-px w-8 bg-[var(--border-strong)]" aria-hidden />
-            <span className="font-mono text-sm text-muted">
-              <span className="text-primary-500/70">$</span> ./ship-reliable-ai
-            </span>
-          </motion.div>
-
-          {/* status */}
-          <motion.div
-            {...reveal(0.05)}
-            className="inline-flex flex-wrap items-center gap-3 mb-6 font-mono text-xs"
-          >
-            <span className="inline-flex items-center gap-2 text-[var(--signal-ok)]">
-              <span className="relative flex h-2 w-2">
-                {!reduce && (
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--signal-ok)] opacity-70 animate-ping" />
-                )}
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--signal-ok)]" />
-              </span>
-              {t.hero.availableStatus}
-            </span>
-            <span className="text-faint">·</span>
-            <span className="text-muted">{t.hero.openToRemote}</span>
-            <span className="hidden sm:inline text-faint">·</span>
-            <span className="hidden sm:inline text-muted">Applied AI · Backend · AI Infra</span>
-          </motion.div>
-
-          <motion.h1
-            {...reveal(0.1)}
-            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
-          >
-            {t.hero.name}
-          </motion.h1>
-
-          <motion.div {...reveal(0.15)} className="mb-5">
-            <span className="font-mono text-lg md:text-2xl font-semibold">
-              <span className="text-primary-500/70">&gt; </span>
-              <TypeWriter words={t.hero.roles} className="gradient-text" />
-            </span>
-          </motion.div>
-
-          <motion.p
-            {...reveal(0.2)}
-            className="text-base md:text-lg text-muted max-w-xl leading-relaxed mb-8"
-          >
-            {t.hero.tagline}
-          </motion.p>
-
-          {/* metrics */}
-          <motion.div
-            {...reveal(0.25)}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 max-w-xl"
-          >
-            {t.hero.metrics.map((m) => (
-              <div key={m.label} className="panel px-3 py-3 bg-[var(--surface)]/88 backdrop-blur-sm">
-                <div dir="ltr" className="font-mono text-lg md:text-xl font-bold text-primary-text tabular-nums text-start">
-                  {m.value}
-                </div>
-                <div className="mono-label leading-tight">{m.label}</div>
-              </div>
-            ))}
-          </motion.div>
-
-          {/* CTAs */}
-          <motion.div {...reveal(0.3)} className="flex flex-wrap gap-3">
-            <a
-              href="/cv/Yasser-Hegazy-CV.pdf"
-              download
-              data-cursor="download"
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary-500 hover:bg-primary-600 text-[#0c0a09] font-semibold transition-colors"
-            >
-              <Download className="w-4 h-4" />
-              {t.hero.downloadCV}
-            </a>
-            <button
-              onClick={() => scrollToSection('#projects')}
-              data-cursor="projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg panel bg-[var(--surface)]/88 backdrop-blur-sm hover:bg-[var(--surface-elevated)] font-semibold transition-colors"
-            >
-              <Terminal className="w-4 h-4 text-primary-500" />
-              {t.hero.viewProjects}
-            </button>
-            <button
-              onClick={() => scrollToSection('#contact')}
-              data-cursor="contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-link hover:underline transition-colors"
-            >
-              <Mail className="w-4 h-4" />
-              {t.hero.contactMe}
-            </button>
-          </motion.div>
+          <div className="col-span-12 md:order-1 md:col-span-7">
+            <Reveal stagger={0}>
+              <h1
+                id="hero-name"
+                className="text-[clamp(2.75rem,6vw,4.5rem)] font-semibold leading-[1.02] tracking-tight text-foreground"
+              >
+                {h.name}
+              </h1>
+            </Reveal>
+            <Reveal stagger={1}>
+              <p className="mt-3 text-xl text-muted">{h.role}</p>
+            </Reveal>
+            <Reveal stagger={2}>
+              <p className="mt-5 max-w-body text-lg leading-relaxed text-foreground md:text-xl">{h.impact}</p>
+            </Reveal>
+            <Reveal stagger={3}>
+              <p className="mt-3 text-sm text-muted">{h.location}</p>
+            </Reveal>
+            <Reveal stagger={4} className="mt-7 flex flex-wrap items-center gap-3">
+              <Button href="/cv/Yasser-Hegazy-CV.pdf" download size="lg">
+                <Download className="h-4 w-4" aria-hidden="true" />
+                {h.downloadCV}
+              </Button>
+              <Button href="#contact" variant="ghost" size="lg">
+                {h.contact}
+              </Button>
+            </Reveal>
+            <Reveal stagger={5} className="mt-6 flex items-center gap-2">
+              <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={iconLink} aria-label={h.links.linkedin}>
+                <Linkedin className="h-[18px] w-[18px]" />
+              </a>
+              <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={iconLink} aria-label={h.links.github}>
+                <Github className="h-[18px] w-[18px]" />
+              </a>
+              <a href={EMAIL} className={iconLink} aria-label={h.links.email}>
+                <Mail className="h-[18px] w-[18px]" />
+              </a>
+            </Reveal>
+          </div>
         </div>
-      </div>
+
+        <Reveal delay={0.4} className="mt-12 md:mt-16">
+          <ProofStrip items={h.proof} />
+        </Reveal>
+      </Container>
     </section>
   );
 }

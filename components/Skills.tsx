@@ -1,63 +1,63 @@
 'use client';
 
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Brain, Server, Code2, LayoutGrid, Database, CheckCircle2, Wrench } from 'lucide-react';
-import SectionHeader from '@/components/ui/SectionHeader';
+import Section from '@/components/ui/Section';
+import Reveal from '@/components/ui/Reveal';
+import Education from '@/components/Education';
 
 export default function Skills() {
   const { language } = useLanguage();
-  const t = translations[language];
-  const reduce = useReducedMotion();
-
-  const layers = [
-    { key: 'ai', icon: Brain, items: t.skills.items.ai },
-    { key: 'backend', icon: Server, items: t.skills.items.backend },
-    { key: 'languages', icon: Code2, items: t.skills.items.languages },
-    { key: 'frontend', icon: LayoutGrid, items: t.skills.items.frontend },
-    { key: 'data', icon: Database, items: t.skills.items.data },
-    { key: 'practices', icon: CheckCircle2, items: t.skills.items.practices },
-    { key: 'devops', icon: Wrench, items: t.skills.items.devops },
-  ] as const;
+  const t = translations[language].skills;
 
   return (
-    <section id="skills" className="relative section-padding">
-      <div className="container-custom">
-        <SectionHeader index="06" command="cat stack/*" title={t.skills.title} subtitle={t.skills.subtitle} />
+    <Section id="skills" labelledBy="skills-heading">
+      <Reveal>
+        <h2 id="skills-heading" className="text-3xl font-semibold tracking-tight text-foreground text-balance md:text-4xl">
+          {t.title}
+        </h2>
+        <p className="mt-3 max-w-body text-muted">{t.subtitle}</p>
+      </Reveal>
 
-        <div className="space-y-3">
-          {layers.map((layer, i) => (
-            <motion.div
-              key={layer.key}
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.45, delay: i * 0.06 }}
-              className="panel p-4 md:p-5 grid md:grid-cols-[220px_1fr] gap-3 md:gap-6 md:items-center hover:border-[var(--border-strong)] transition-colors"
-            >
-              <div className="flex items-center gap-3">
-                <span className="grid place-items-center w-9 h-9 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)]">
-                  <layer.icon className="w-4 h-4 text-primary-500" />
-                </span>
-                <div>
-                  <div className="mono-label text-primary-text/80">{`0${i + 1}`}</div>
-                  <div className="font-semibold text-sm text-foreground">
-                    {t.skills.categories[layer.key]}
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {layer.items.map((item) => (
-                  <span key={item} className="tech-chip">
-                    {item}
-                  </span>
+      <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-0">
+        <div className="grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:col-span-8 lg:pe-12">
+          {t.groups.map((g, i) => (
+            <Reveal key={g.id} stagger={i}>
+              <h3 className="text-xl font-semibold tracking-tight text-foreground text-balance md:text-2xl">
+                {g.title}
+              </h3>
+              <p className="mt-4 max-w-body font-mono text-[14px] leading-7 text-foreground">
+                {g.tools.map((tool, j) => (
+                  <React.Fragment key={tool}>
+                    {j > 0 && (
+                      <span aria-hidden="true" className="px-2 text-muted">
+                        /
+                      </span>
+                    )}
+                    <span className="whitespace-nowrap">{tool}</span>
+                  </React.Fragment>
                 ))}
-              </div>
-            </motion.div>
+              </p>
+              <a
+                href={`#${g.evidenceId}`}
+                className="group mt-4 inline-flex items-center gap-1 rounded-sm text-sm text-muted transition-colors duration-200 ease-out hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                <span className="sr-only">{t.evidenceLabel}: </span>
+                <span className="tabular">{g.evidence}</span>
+                <ArrowUpRight aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
+              </a>
+            </Reveal>
           ))}
         </div>
+
+        <div className="lg:col-span-4">
+          <Reveal delay={0.1}>
+            <Education />
+          </Reveal>
+        </div>
       </div>
-    </section>
+    </Section>
   );
 }

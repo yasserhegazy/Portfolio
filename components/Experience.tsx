@@ -1,79 +1,112 @@
 'use client';
 
+import { useState } from 'react';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Calendar, MapPin } from 'lucide-react';
-import SectionHeader from '@/components/ui/SectionHeader';
+import Section from '@/components/ui/Section';
+import Reveal from '@/components/ui/Reveal';
+import CompanyMark from '@/components/experience/CompanyMark';
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 export default function Experience() {
   const { language } = useLanguage();
-  const t = translations[language];
+  const t = translations[language].experience;
   const reduce = useReducedMotion();
-
-  const isPresent = (period: string) => period.includes('Present') || period.includes('الحالي');
+  const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <section id="experience" className="relative section-padding">
-      <div className="container-custom">
-        <SectionHeader index="02" command="git log --oneline" title={t.experience.title} subtitle={t.experience.subtitle} />
+    <Section id="experience" labelledBy="experience-title">
+      <Reveal>
+        <h2 id="experience-title" className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
+          {t.title}
+        </h2>
+        <p className="mt-3 max-w-body text-muted">{t.subtitle}</p>
+      </Reveal>
 
-        <div className="relative ms-2">
-          {/* pipeline rail */}
-          <div className="absolute top-2 bottom-2 start-0 w-px bg-[var(--border-strong)]" aria-hidden />
-
-          <div className="space-y-8">
-            {t.experience.jobs.map((job, index) => (
-              <motion.div
-                key={job.id}
-                initial={reduce ? false : { opacity: 0, x: language === 'ar' ? 20 : -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="relative ps-8"
+      <ol className="mt-12 md:mt-16">
+        {t.jobs.map((job, i) => {
+          const isOpen = open === job.id;
+          const panelId = `exp-${job.id}-panel`;
+          const btnId = `exp-${job.id}-btn`;
+          return (
+            <Reveal as="li" key={job.id} stagger={i} className={i > 0 ? 'mt-2 border-t border-border pt-2' : ''}>
+              <button
+                type="button"
+                id={btnId}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => setOpen(isOpen ? null : job.id)}
+                className="group grid w-full gap-4 rounded-card px-0 py-6 text-start md:grid-cols-12 md:gap-10"
               >
-                {/* node */}
-                <span className="absolute start-0 top-1.5 -translate-x-1/2 rtl:translate-x-1/2 flex h-3 w-3">
-                  {isPresent(job.period) && !reduce && (
-                    <span className="absolute inline-flex h-full w-full rounded-full bg-primary-500 opacity-60 animate-ping" />
-                  )}
-                  <span className="relative inline-flex h-3 w-3 rounded-full bg-primary-500 ring-4 ring-[var(--surface)]" />
+                <span className="block md:col-span-4">
+                  <span className="flex items-center gap-3">
+                    <CompanyMark id={job.logo} name={job.company} />
+                    <span className="font-medium text-foreground">{job.company}</span>
+                  </span>
+                  <span className="mt-2 block text-sm text-muted">{job.dates}</span>
+                  <span className="mt-0.5 block text-sm text-muted">
+                    {job.type} · {job.mode}
+                  </span>
                 </span>
 
-                <div className="panel p-6 hover:border-[var(--border-strong)] transition-colors">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
-                    <h3 className="text-lg font-bold text-foreground">{job.position}</h3>
-                    {isPresent(job.period) && (
-                      <span className="mono-label text-[var(--signal-ok)]">● active</span>
-                    )}
-                  </div>
-                  <p className="font-mono text-sm text-primary-text mb-3">{job.company}</p>
-
-                  <div className="flex flex-wrap gap-4 mb-4 text-xs text-muted font-mono">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {job.period}
+                <span className="block md:col-span-8">
+                  <span className="flex items-start justify-between gap-4">
+                    <span className="block text-lg font-semibold text-foreground">{job.title}</span>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`mt-1 h-5 w-5 shrink-0 text-muted transition-transform duration-300 ease-out group-hover:text-foreground ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </span>
+                  <span className="mt-2 block text-xl leading-snug text-foreground">
+                    <span dir="ltr" className="tabular me-2 inline-block font-mono font-medium text-accent">
+                      {job.outcome.metric}
                     </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5" />
-                      {job.location}
-                    </span>
-                  </div>
-
-                  <ul className="space-y-2.5">
-                    {job.responsibilities.map((resp, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-sm text-muted leading-relaxed">
-                        <span className="text-primary-500/70 font-mono mt-0.5 shrink-0">→</span>
-                        <span>{resp}</span>
-                      </li>
+                    {job.outcome.text}
+                  </span>
+                  <span className="mt-4 block space-y-2">
+                    {job.bullets.map((b) => (
+                      <span key={b} className="block max-w-body text-[15px] leading-relaxed text-muted">
+                        {b}
+                      </span>
                     ))}
-                  </ul>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
+                  </span>
+                  <span className="mt-4 block text-sm text-muted">{job.stack}</span>
+                  <span className="sr-only">{isOpen ? t.collapse : t.expand}</span>
+                </span>
+              </button>
+
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <m.div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={btnId}
+                    key="panel"
+                    initial={reduce ? false : { height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={reduce ? { opacity: 0, transition: { duration: 0 } } : { height: 0, opacity: 0 }}
+                    transition={reduce ? { duration: 0 } : { duration: 0.35, ease: EASE }}
+                    className="overflow-hidden md:grid md:grid-cols-12 md:gap-10"
+                  >
+                    <ul className="space-y-3 pb-6 md:col-span-8 md:col-start-5">
+                      {job.details.map((d) => (
+                        <li key={d} className="max-w-body text-[15px] leading-relaxed text-muted">
+                          {d}
+                        </li>
+                      ))}
+                    </ul>
+                  </m.div>
+                )}
+              </AnimatePresence>
+            </Reveal>
+          );
+        })}
+      </ol>
+    </Section>
   );
 }
