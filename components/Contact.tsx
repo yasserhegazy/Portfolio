@@ -24,10 +24,10 @@ export default function Contact() {
     <Section id="contact" labelledBy="contact-heading">
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-0">
         <Reveal className="lg:col-span-6 lg:pe-12">
-          <h2 id="contact-heading" className="text-3xl font-semibold tracking-tight text-foreground text-balance md:text-4xl">
-            {t.title}
+          <p className="text-sm text-muted">{t.title}</p>
+          <h2 id="contact-heading" className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-foreground text-balance md:text-5xl">
+            {t.sentence}
           </h2>
-          <p className="mt-4 max-w-body text-lg text-muted">{t.sentence}</p>
 
           <div className="mt-10">
             <CopyEmail email={t.email} copyLabel={t.copy} copiedLabel={t.copied} />

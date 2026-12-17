@@ -224,3 +224,25 @@ All six approved. Each one honours reduced motion, and none loop.
 4. **Oversized hero name.** Editorial scale, `clamp()` up to about 96px, tight tracking. The headline must stay at 2 lines or fewer and the CTAs visible at 375px.
 5. **Fine grain.** A fixed, `pointer-events-none` pseudo-element at about 3% opacity. Dark theme only.
 6. **Experience rows expand smoothly** using height-auto animation; the teal metric gives a brief accent pulse on open (one pulse, no loop).
+
+---
+
+# Part 6: Enhancement review (static review against taste, no-slop, redesign and web guidelines; 2026-12-17)
+Verified clean: no hex colours in components, no em-dashes, no `outline-none`, no scroll listeners, no `h-screen`, logical properties only, the email matches the git history, the CV and portrait paths exist, and CountUp server-renders the final value (crawlers and no-JS visitors see the real numbers).
+
+| # | Finding | Fix | Priority |
+|---|---|---|---|
+| E1 | **Each Experience row is one giant `<button>`** wrapping the logo, title, outcome, bullets and stack. Screen readers announce the whole block as one button label, and you can't select text to copy it | Make only the header line (title and chevron) a disclosure button with a full-row clickable area through a `::after` overlay; keep the content as plain text | High (a11y) |
+| E2 | **Hero has 6 text groups** (name, role, impact, location, CTAs, icons); the taste rule caps it at 4 | Merge role and location into one line ("AI Product Engineer · Palestine, remote, open to relocation") and move the icon links into the same row as the CTAs | Med |
+| E3 | **No skip link** | Add a visible-on-focus "Skip to content" link and `<main id="main">` in the layout | High (a11y) |
+| E4 | **No custom 404** | Add `app/not-found.tsx` in the same design: one line plus Home and CV links | Low |
+| E5 | **Every section opens with the same h2 + muted subtitle**, which makes the page monotone | Vary it: Experience and Work keep the subtitle; AIWorkflow, Skills and Testimonials drop it (the heading alone is enough); Contact uses the big sentence as its heading | Med |
+| E6 | **Experience rows have no hover affordance** | Give the row a subtle `bg-surface` hover tint with the 12px radius, plus `:active` feedback | Med |
+| E7 | **Both translation files ship to the browser** (every section is a client component that calls `translations[language]`) | Later: pass only the current language down, or make sections server components with an `?lang` cookie. Not blocking | Low (perf) |
+| E8 | **The hero portrait is very small on mobile** (112px) | Keep it, but give it the duotone treatment from polish item 3 so it reads as intentional | Covered by Part 5 |
+| E9 | **Proof strip labels sit below the numbers**; on mobile the three stacked rows are tall | On mobile, use a 3-column layout with smaller numbers (`text-3xl`) instead of stacking | Med |
+| E10 | **Print / "Save as PDF" of the page is unstyled** | Add a small `@media print` block: hide the nav and FAB, use the light theme | Low |
+
+Proposed execution: E1, E3, E6 and E9 go in the build-fix commit (small and safe). E2 and E5 go with the polish pass after screenshots, because they are visual judgement calls to confirm with the user. E4 and E10 are quick wins. E7 is a follow-up.
+
+**Part 6 status:** E1, E2, E3, E4, E5, E6, E9 and E10 are done. E7 (ship only the active language) is a follow-up after the PR.

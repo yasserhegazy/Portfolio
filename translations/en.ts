@@ -16,7 +16,7 @@ export const en = {
     role: 'AI Product Engineer',
     tags: 'Applied AI · Backend · Forward-deployed',
     impact: 'I build applied AI and backend systems that ship to real users and move business metrics.',
-    location: 'Palestine · Remote · Open to relocation',
+    location: 'Palestine, remote, open to relocation',
     downloadCV: 'Download CV',
     contact: 'Contact',
     portraitAlt: 'Portrait of Yasser Hegazy',

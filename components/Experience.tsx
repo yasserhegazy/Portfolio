@@ -33,52 +33,63 @@ export default function Experience() {
           const btnId = `exp-${job.id}-btn`;
           return (
             <Reveal as="li" key={job.id} stagger={i} className={i > 0 ? 'mt-2 border-t border-border pt-2' : ''}>
-              <button
-                type="button"
-                id={btnId}
-                aria-expanded={isOpen}
-                aria-controls={panelId}
-                onClick={() => setOpen(isOpen ? null : job.id)}
-                className="group grid w-full gap-4 rounded-card px-0 py-6 text-start md:grid-cols-12 md:gap-10"
+              <div
+                onClick={() => {
+                  if (typeof window !== 'undefined' && window.getSelection()?.toString()) return;
+                  setOpen(isOpen ? null : job.id);
+                }}
+                className="group grid cursor-pointer gap-4 rounded-card px-3 py-6 transition-colors duration-200 ease-out hover:bg-surface active:bg-surface/70 md:-mx-3 md:grid-cols-12 md:gap-10"
               >
-                <span className="block md:col-span-4">
-                  <span className="flex items-center gap-3">
+                <div className="md:col-span-4">
+                  <div className="flex items-center gap-3">
                     <CompanyMark id={job.logo} name={job.company} />
                     <span className="font-medium text-foreground">{job.company}</span>
-                  </span>
-                  <span className="mt-2 block text-sm text-muted">{job.dates}</span>
-                  <span className="mt-0.5 block text-sm text-muted">
+                  </div>
+                  <p className="mt-2 text-sm text-muted">{job.dates}</p>
+                  <p className="mt-0.5 text-sm text-muted">
                     {job.type} · {job.mode}
-                  </span>
-                </span>
+                  </p>
+                </div>
 
-                <span className="block md:col-span-8">
-                  <span className="flex items-start justify-between gap-4">
-                    <span className="block text-lg font-semibold text-foreground">{job.title}</span>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className={`mt-1 h-5 w-5 shrink-0 text-muted transition-transform duration-300 ease-out group-hover:text-foreground ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </span>
-                  <span className="mt-2 block text-xl leading-snug text-foreground">
+                <div className="md:col-span-8">
+                  <h3>
+                    <button
+                      type="button"
+                      id={btnId}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setOpen(isOpen ? null : job.id);
+                      }}
+                      className="flex w-full items-start justify-between gap-4 rounded-input text-start text-lg font-semibold text-foreground"
+                    >
+                      <span>{job.title}</span>
+                      <span className="sr-only">{isOpen ? t.collapse : t.expand}</span>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`mt-1 h-5 w-5 shrink-0 text-muted transition-transform duration-300 ease-out group-hover:text-foreground ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                  </h3>
+                  <p className="mt-2 text-xl leading-snug text-foreground">
                     <span dir="ltr" className="tabular me-2 inline-block font-mono font-medium text-accent">
                       {job.outcome.metric}
                     </span>
                     {job.outcome.text}
-                  </span>
-                  <span className="mt-4 block space-y-2">
+                  </p>
+                  <ul className="mt-4 space-y-2">
                     {job.bullets.map((b) => (
-                      <span key={b} className="block max-w-body text-[15px] leading-relaxed text-muted">
+                      <li key={b} className="max-w-body text-[15px] leading-relaxed text-muted">
                         {b}
-                      </span>
+                      </li>
                     ))}
-                  </span>
-                  <span className="mt-4 block text-sm text-muted">{job.stack}</span>
-                  <span className="sr-only">{isOpen ? t.collapse : t.expand}</span>
-                </span>
-              </button>
+                  </ul>
+                  <p className="mt-4 text-sm text-muted">{job.stack}</p>
+                </div>
+              </div>
 
               <AnimatePresence initial={false}>
                 {isOpen && (
@@ -93,7 +104,7 @@ export default function Experience() {
                     transition={reduce ? { duration: 0 } : { duration: 0.35, ease: EASE }}
                     className="overflow-hidden md:grid md:grid-cols-12 md:gap-10"
                   >
-                    <ul className="space-y-3 pb-6 md:col-span-8 md:col-start-5">
+                    <ul className="space-y-3 px-3 pb-6 md:col-span-8 md:col-start-5">
                       {job.details.map((d) => (
                         <li key={d} className="max-w-body text-[15px] leading-relaxed text-muted">
                           {d}

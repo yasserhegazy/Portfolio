@@ -18,13 +18,13 @@ function parse(value: string) {
 
 export default function ProofStrip({ items }: { items: readonly ProofItem[] }) {
   return (
-    <dl className="grid grid-cols-1 divide-y divide-border border-y border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0 rtl:sm:divide-x-reverse">
+    <dl className="grid grid-cols-3 divide-x divide-border border-y border-border rtl:divide-x-reverse">
       {items.map((item) => {
         const p = parse(item.value);
         return (
-          <div key={item.label} className="flex flex-col gap-1 py-5 sm:px-6 sm:first:ps-0 sm:last:pe-0">
-            <dt className="order-2 text-[13px] text-muted">{item.label}</dt>
-            <dd className="order-1 font-mono text-[2.5rem] font-medium leading-none text-accent tabular">
+          <div key={item.label} className="flex flex-col gap-1 px-3 py-4 first:ps-0 last:pe-0 sm:px-6 sm:py-5">
+            <dt className="order-2 text-xs leading-snug text-muted sm:text-[13px]">{item.label}</dt>
+            <dd className="order-1 font-mono text-2xl font-medium sm:text-[2.5rem] leading-none text-accent tabular">
               {p ? (
                 <CountUp to={p.to} prefix={p.prefix} suffix={p.suffix} decimals={p.decimals} />
               ) : (

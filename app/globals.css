@@ -119,3 +119,49 @@
     border-color: var(--border);
   }
 }
+
+/* Print / Save as PDF: light, flat, everything visible */
+@media print {
+  :root,
+  :root.light {
+    --background: #ffffff;
+    --surface: #ffffff;
+    --border: #d4d4d8;
+    --foreground: #111214;
+    --muted: #3f3f46;
+    --accent: #0f766e;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111214 !important;
+  }
+  body::before,
+  body::after {
+    display: none !important;
+  }
+  * {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  [style*='opacity: 0'],
+  [style*='opacity:0'] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  section {
+    break-inside: avoid-page;
+    padding-block: 1.5rem !important;
+  }
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.75em;
+    color: #3f3f46;
+  }
+  dialog,
+  [role='dialog'] {
+    display: none !important;
+  }
+}

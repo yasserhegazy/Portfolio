@@ -75,7 +75,7 @@ export default function Navbar() {
   const langBtn = `inline-flex h-10 items-center rounded-full px-3 text-sm text-muted transition-colors duration-200 ease-out hover:text-foreground ${focusRing}`;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
+    <header className="print:hidden sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between gap-4">
         <a
           href="#home"

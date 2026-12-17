@@ -45,15 +45,16 @@ export default function Hero() {
               </h1>
             </Reveal>
             <Reveal stagger={1}>
-              <p className="mt-3 text-xl text-muted">{h.role}</p>
+              <p className="mt-3 text-xl text-muted">
+                <span className="text-foreground">{h.role}</span>
+                <span className="mx-2" aria-hidden="true">·</span>
+                <span className="text-base">{h.location}</span>
+              </p>
             </Reveal>
             <Reveal stagger={2}>
               <p className="mt-5 max-w-body text-lg leading-relaxed text-foreground md:text-xl">{h.impact}</p>
             </Reveal>
-            <Reveal stagger={3}>
-              <p className="mt-3 text-sm text-muted">{h.location}</p>
-            </Reveal>
-            <Reveal stagger={4} className="mt-7 flex flex-wrap items-center gap-3">
+            <Reveal stagger={3} className="mt-7 flex flex-wrap items-center gap-3">
               <Button href="/cv/Yasser-Hegazy-CV.pdf" download size="lg">
                 <Download className="h-4 w-4" aria-hidden="true" />
                 {h.downloadCV}
@@ -61,8 +62,7 @@ export default function Hero() {
               <Button href="#contact" variant="ghost" size="lg">
                 {h.contact}
               </Button>
-            </Reveal>
-            <Reveal stagger={5} className="mt-6 flex items-center gap-2">
+              <span className="mx-1 hidden h-6 w-px bg-border sm:block" aria-hidden="true" />
               <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={iconLink} aria-label={h.links.linkedin}>
                 <Linkedin className="h-[18px] w-[18px]" />
               </a>

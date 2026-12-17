@@ -41,9 +41,15 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <JsonLd />
         <Providers>
-          <div className="min-h-screen flex flex-col">
+          <div className="min-h-[100dvh] flex flex-col">
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-btn focus:px-4 focus:py-2 focus:text-btn-fg"
+            >
+              Skip to content
+            </a>
             <Navbar />
-            <main className="flex-grow">{children}</main>
+            <main id="main" tabIndex={-1} className="flex-grow focus:outline-none">{children}</main>
             <Footer />
             <FloatingActions />
           </div>

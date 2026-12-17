@@ -11,7 +11,7 @@ export default function FloatingActions() {
   const t = translations[language].floating;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
+    <div className="print:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
       <Button href="/cv/Yasser-Hegazy-CV.pdf" download size="md" className="w-full">
         <Download className="h-4 w-4" aria-hidden="true" />
         {t.downloadCV}

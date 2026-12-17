@@ -18,7 +18,6 @@ export default function Skills() {
         <h2 id="skills-heading" className="text-3xl font-semibold tracking-tight text-foreground text-balance md:text-4xl">
           {t.title}
         </h2>
-        <p className="mt-3 max-w-body text-muted">{t.subtitle}</p>
       </Reveal>
 
       <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-0">

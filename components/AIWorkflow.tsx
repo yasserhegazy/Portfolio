@@ -16,7 +16,6 @@ export default function AIWorkflow() {
         <h2 id="workflow-title" className="text-3xl font-semibold text-foreground md:text-4xl">
           {w.title}
         </h2>
-        <p className="mt-3 text-lg text-muted">{w.subtitle}</p>
       </div>
 
       <ol className="relative grid gap-10 md:grid-cols-4 md:gap-8">
