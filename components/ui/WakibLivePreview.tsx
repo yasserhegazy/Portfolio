@@ -46,7 +46,7 @@ export default function WakibLivePreview({ liveUrl, badge, openLabel, hint, shot
   const current = shots[active];
 
   return (
-    <div ref={rootRef} className="overflow-hidden rounded-card border border-border bg-surface">
+    <div ref={rootRef} data-cable="frame" className="overflow-hidden rounded-card border border-border bg-surface">
       <div className="flex items-center gap-3 border-b border-border px-4 py-2.5">
         <span dir="ltr" className="min-w-0 flex-1 truncate font-mono text-xs text-muted">
           www.wakib.ai

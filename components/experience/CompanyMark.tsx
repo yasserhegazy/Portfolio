@@ -28,6 +28,7 @@ export default function CompanyMark({ id, name }: { id: string; name: string }) 
   }
   return (
     <span
+      data-cable="job"
       aria-hidden="true"
       dir="ltr"
       className="co-mark inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] font-mono text-[13px] font-semibold leading-none tracking-wide transition-colors duration-300"

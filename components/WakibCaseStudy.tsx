@@ -31,7 +31,7 @@ export default function WakibCaseStudy() {
         <p className="mt-1 text-sm text-muted">{w.context}</p>
       </Reveal>
 
-      <div className="mt-12 grid grid-cols-1 gap-10 [&>*]:min-w-0 lg:grid-cols-12 lg:gap-14">
+      <div data-cable="grid" className="mt-12 grid grid-cols-1 gap-10 [&>*]:min-w-0 lg:grid-cols-12 lg:gap-14">
         <Reveal className="lg:col-span-7" stagger={1}>
           <WakibLivePreview
             liveUrl={w.liveUrl}

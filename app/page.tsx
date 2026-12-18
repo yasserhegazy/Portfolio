@@ -6,10 +6,12 @@ import AIWorkflow from '@/components/AIWorkflow';
 import Skills from '@/components/Skills';
 import Testimonials from '@/components/Testimonials';
 import Contact from '@/components/Contact';
+import PageCable from '@/components/cable/PageCable';
 
 export default function Home() {
   return (
-    <>
+    <div className="relative isolate">
+      <PageCable />
       <Hero />
       <Experience />
       <WakibCaseStudy />
@@ -18,6 +20,6 @@ export default function Home() {
       <Skills />
       <Testimonials />
       <Contact />
-    </>
+    </div>
   );
 }

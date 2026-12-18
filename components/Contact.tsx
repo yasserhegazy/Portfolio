@@ -22,10 +22,10 @@ export default function Contact() {
   return (
     <Section id="contact" labelledBy="contact-heading">
       <Reveal>
-        <div className="relative isolate overflow-hidden rounded-panel border border-border bg-surface p-6 sm:p-10 lg:p-14">
+        <div data-cable="panel" className="relative isolate overflow-hidden rounded-panel border border-border bg-surface p-6 sm:p-10 lg:p-14">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -start-32 -top-32 -z-10 size-[28rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--accent)_20%,transparent),transparent)]"
+            className="panel-light pointer-events-none absolute -start-32 -top-32 -z-10 size-[28rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--accent)_20%,transparent),transparent)]"
           />
           <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
             <div className="min-w-0">

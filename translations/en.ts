@@ -12,6 +12,7 @@ export const en = {
     theme: 'Toggle theme',
   },
   hero: {
+    headline: ['Bring me', 'the mess.'],
     name: 'Yasser Hegazy',
     role: 'AI Product Engineer',
     tags: 'Applied AI · Backend · Forward-deployed',
@@ -19,12 +20,15 @@ export const en = {
     location: 'Palestine, remote, open to relocation',
     downloadCV: 'Download CV',
     contact: 'Contact',
-    portraitAlt: 'Portrait of Yasser Hegazy',
     links: { linkedin: 'LinkedIn', github: 'GitHub', email: 'Email' },
-    proof: [
-      { value: '1,000+', label: 'daily users', source: 'on WAKIB.ai' },
-      { value: '~49%', label: 'AWS cost savings found', source: 'at DogLibre' },
-      { value: '~93%', label: 'less image storage', source: 'on WAKIB.ai' },
+    casesTitle: 'Or pick one I already worked on:',
+    seeCase: 'See how',
+    putBack: 'Put it back',
+    bill: { from: 'Today', to: 'With the plan' },
+    cases: [
+      { id: 'news' as const, problem: 'Scattered AI news', value: '1,000+', short: 'daily users', result: 'daily users on WAKIB.ai, where AI agents turn scattered news into clear stories', href: '#wakib' },
+      { id: 'aws' as const, problem: 'A heavy AWS bill', value: '~49%', short: 'savings found', result: 'potential monthly AWS savings found at DogLibre, with a plan to get them', href: '#experience' },
+      { id: 'clinics' as const, problem: 'Clinics on paper', value: '500+', short: 'daily users', result: 'daily active users on one system for Gaza clinics, backend led by me', href: '#work' },
     ],
   },
   experience: {

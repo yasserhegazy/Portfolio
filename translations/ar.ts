@@ -14,6 +14,7 @@ export const ar: TranslationType = {
     theme: 'غيّر المظهر',
   },
   hero: {
+    headline: ['هات المشكلة', 'المعقدة.'],
     name: 'ياسر حجازي',
     role: 'AI Product Engineer',
     tags: 'Applied AI · Backend · شغل مباشر مع العملاء',
@@ -21,12 +22,15 @@ export const ar: TranslationType = {
     location: 'من فلسطين، بشتغل remote، ومستعد أنتقل',
     downloadCV: 'نزّل الـ CV',
     contact: 'تواصل معي',
-    portraitAlt: 'صورة ياسر حجازي',
     links: { linkedin: 'LinkedIn', github: 'GitHub', email: 'الإيميل' },
-    proof: [
-      { value: '1,000+', label: 'مستخدم كل يوم', source: 'على WAKIB.ai' },
-      { value: '~49%', label: 'توفير بتكلفة AWS', source: 'في DogLibre' },
-      { value: '~93%', label: 'أقل بتخزين الصور', source: 'على WAKIB.ai' },
+    casesTitle: 'أو اختار وحدة اشتغلت عليها:',
+    seeCase: 'شوف كيف',
+    putBack: 'رجّعها معقّدة',
+    bill: { from: 'اليوم', to: 'مع الخطة' },
+    cases: [
+      { id: 'news' as const, problem: 'أخبار AI مبعثرة', value: '1,000+', short: 'مستخدم كل يوم', result: 'مستخدم كل يوم على WAKIB.ai، وين الـ AI agents بيحوّلوا الأخبار المبعثرة لقصص واضحة', href: '#wakib' },
+      { id: 'aws' as const, problem: 'فاتورة AWS عالية', value: '~49%', short: 'توفير لقيته', result: 'توفير شهري محتمل بتكلفة AWS لقيته في DogLibre، مع خطة لتحقيقه', href: '#experience' },
+      { id: 'clinics' as const, problem: 'عيادات على الورق', value: '500+', short: 'مستخدم كل يوم', result: 'مستخدم فعّال كل يوم على نظام واحد لعيادات غزة، وأنا قدت الـ backend', href: '#work' },
     ],
   },
   experience: {

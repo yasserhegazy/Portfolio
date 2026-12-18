@@ -194,45 +194,28 @@ body::after {
   display: none;
 }
 
-/* Hero portrait: natural tones, faint blue cast, static soft light behind it. */
-.hero-light {
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 20%, transparent), transparent 100%);
-  opacity: 0.55;
-  -webkit-mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
-}
-:root.light .hero-light {
-  opacity: 0.35;
-}
-.portrait-frame {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
-}
-.portrait-tint {
-  background: var(--accent);
-  mix-blend-mode: soft-light;
-  opacity: 0.18;
-}
-.portrait-fade {
-  background:
-    linear-gradient(to top, var(--background) 0%, transparent 45%),
-    linear-gradient(to bottom, transparent 70%, color-mix(in srgb, var(--accent) 18%, transparent) 100%);
-}
-@media (min-width: 768px) {
-  .portrait-fade {
-    background: linear-gradient(to top, color-mix(in srgb, var(--background) 55%, transparent) 0%, transparent 35%);
-  }
-}
-
-/* Hero proof band: one hairline of accent light along the top edge. */
-.proof-band::before {
+/* Problem picker: a line that fills in when its problem is picked. */
+.hero-case::before,
+.hero-case::after {
   content: '';
   position: absolute;
-  inset-inline: 10%;
+  inset-inline: 0;
   top: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 70%, transparent), transparent);
-  pointer-events: none;
+  height: 2px;
+  background: var(--border);
 }
-.proof-band {
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%);
+.hero-case::after {
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+[dir='rtl'] .hero-case::after {
+  transform-origin: right;
+}
+.hero-case:hover::after {
+  transform: scaleX(0.25);
+}
+.hero-case[aria-pressed='true']::after {
+  transform: scaleX(1);
 }

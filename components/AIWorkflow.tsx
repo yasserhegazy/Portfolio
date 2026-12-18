@@ -12,7 +12,7 @@ export default function AIWorkflow() {
   const w = translations[language].aiWorkflow;
 
   return (
-    <Section id="workflow" labelledBy="workflow-title" className="border-t border-border">
+    <Section id="workflow" labelledBy="workflow-title">
       <div className="mb-10 max-w-2xl md:mb-14">
         <h2 id="workflow-title" className="text-3xl font-semibold text-foreground md:text-4xl">
           {w.title}
