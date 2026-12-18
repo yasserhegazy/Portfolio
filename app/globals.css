@@ -165,3 +165,15 @@
     display: none !important;
   }
 }
+
+/* Hero entrance: CSS only, so content is in the server HTML and paints without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-in {
+    animation: reveal-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+}
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}

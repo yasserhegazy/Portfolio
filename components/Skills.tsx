@@ -31,9 +31,12 @@ export default function Skills() {
                 {g.tools.map((tool, j) => (
                   <React.Fragment key={tool}>
                     {j > 0 && (
-                      <span aria-hidden="true" className="px-2 text-muted">
-                        /
-                      </span>
+                      <>
+                        {' '}
+                        <span aria-hidden="true" className="px-1 text-muted">
+                          /
+                        </span>{' '}
+                      </>
                     )}
                     <span className="whitespace-nowrap">{tool}</span>
                   </React.Fragment>

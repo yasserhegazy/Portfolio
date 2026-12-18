@@ -66,7 +66,6 @@ export default function WakibLivePreview({ liveUrl, badge, openLabel, hint, shot
               fill
               sizes="(max-width: 1024px) 100vw, 700px"
               className="object-cover object-top"
-              priority={active === 0}
             />
           </m.div>
         </AnimatePresence>

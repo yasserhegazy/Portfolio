@@ -23,8 +23,8 @@ export default function Hero() {
   return (
     <section id="home" aria-labelledby="hero-name" className="pt-10 pb-14 md:pt-20 md:pb-20">
       <Container>
-        <div className="grid grid-cols-12 items-center gap-x-10 gap-y-6">
-          <Reveal className="relative col-span-5 aspect-[4/5] w-28 overflow-hidden rounded-card border border-border bg-surface sm:w-36 md:order-2 md:col-span-5 md:w-full">
+        <div className="grid grid-cols-12 items-center gap-y-6 md:gap-x-10">
+          <Reveal immediate className="relative col-span-5 aspect-[4/5] w-28 overflow-hidden rounded-card border border-border bg-surface sm:w-36 md:order-2 md:col-span-5 md:w-full">
             <Image
               src="/images/profile.jpg"
               alt={h.portraitAlt}
@@ -35,8 +35,8 @@ export default function Hero() {
             />
           </Reveal>
 
-          <div className="col-span-12 md:order-1 md:col-span-7">
-            <Reveal stagger={0}>
+          <div className="col-span-12 min-w-0 md:order-1 md:col-span-7">
+            <Reveal immediate stagger={0}>
               <h1
                 id="hero-name"
                 className="text-[clamp(2.75rem,6vw,4.5rem)] font-semibold leading-[1.02] tracking-tight text-foreground"
@@ -44,17 +44,17 @@ export default function Hero() {
                 {h.name}
               </h1>
             </Reveal>
-            <Reveal stagger={1}>
+            <Reveal immediate stagger={1}>
               <p className="mt-3 text-xl text-muted">
                 <span className="text-foreground">{h.role}</span>
                 <span className="mx-2" aria-hidden="true">·</span>
                 <span className="text-base">{h.location}</span>
               </p>
             </Reveal>
-            <Reveal stagger={2}>
+            <Reveal immediate stagger={2}>
               <p className="mt-5 max-w-body text-lg leading-relaxed text-foreground md:text-xl">{h.impact}</p>
             </Reveal>
-            <Reveal stagger={3} className="mt-7 flex flex-wrap items-center gap-3">
+            <Reveal immediate stagger={3} className="mt-7 flex flex-wrap items-center gap-3">
               <Button href="/cv/Yasser-Hegazy-CV.pdf" download size="lg">
                 <Download className="h-4 w-4" aria-hidden="true" />
                 {h.downloadCV}
@@ -76,7 +76,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <Reveal delay={0.4} className="mt-12 md:mt-16">
+        <Reveal immediate delay={0.4} className="mt-12 md:mt-16">
           <ProofStrip items={h.proof} />
         </Reveal>
       </Container>

@@ -1,19 +1,31 @@
 import JsonLd from '@/components/JsonLd';
-import { Geist, Geist_Mono } from 'next/font/google';
-import { IBM_Plex_Sans_Arabic } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import Providers from '@/components/ui/Providers';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FloatingActions from '@/components/FloatingActions';
 
-const GeistSans = Geist({ subsets: ['latin'], variable: '--font-geist-sans', display: 'swap' });
-const GeistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono', display: 'swap', preload: false });
-
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ['arabic'],
+// Self-hosted so builds never depend on reaching Google Fonts.
+const GeistSans = localFont({
+  src: './fonts/Geist.woff2',
+  variable: '--font-geist-sans',
+  weight: '100 900',
+  display: 'swap',
+});
+const GeistMono = localFont({
+  src: './fonts/GeistMono.woff2',
+  variable: '--font-geist-mono',
+  weight: '100 900',
+  display: 'swap',
+  preload: false,
+});
+const plexArabic = localFont({
+  src: [
+    { path: './fonts/PlexArabic-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/PlexArabic-600.woff2', weight: '600', style: 'normal' },
+  ],
   variable: '--font-arabic',
-  weight: ['400', '600'],
   display: 'swap',
   preload: false,
 });

@@ -75,9 +75,9 @@ export default function Experience() {
                     </button>
                   </h3>
                   <p className="mt-2 text-xl leading-snug text-foreground">
-                    <span dir="ltr" className="tabular me-2 inline-block font-mono font-medium text-accent">
+                    <span dir="ltr" className="tabular inline-block font-mono font-medium text-accent">
                       {job.outcome.metric}
-                    </span>
+                    </span>{' '}
                     {job.outcome.text}
                   </p>
                   <ul className="mt-4 space-y-2">

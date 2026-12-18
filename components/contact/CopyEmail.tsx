@@ -35,7 +35,7 @@ export default function CopyEmail({ email, copyLabel, copiedLabel }: CopyEmailPr
       <a
         href={`mailto:${email}`}
         dir="ltr"
-        className="break-all rounded-sm text-2xl font-semibold tracking-tight text-foreground underline-offset-8 transition-colors duration-200 ease-out hover:text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-3xl md:text-4xl"
+        className="[overflow-wrap:anywhere] rounded-sm text-xl font-semibold tracking-tight text-foreground underline-offset-8 transition-colors duration-200 ease-out hover:text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-2xl lg:text-[1.75rem]"
       >
         {email}
       </a>
