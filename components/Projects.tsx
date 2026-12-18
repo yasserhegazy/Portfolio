@@ -74,12 +74,12 @@ export default function Projects() {
               key={item.id}
               className={`work-slide ${item.wide ? 'work-slide--wide' : ''} ${i === items.length - 1 && !item.wide ? 'work-slide--last' : ''}`}
             >
-              <WorkCard item={item} viewLabel={w.viewProject} onOpen={(el) => open(item.id, el)} />
+              <WorkCard split={i === items.length - 1 && !item.wide} item={item} viewLabel={w.viewProject} onOpen={(el) => open(item.id, el)} />
             </li>
           ))}
         </ul>
 
-        <div className="mt-4 flex items-center justify-center gap-0.5 md:hidden">
+        <div className="mt-1 flex items-center justify-center md:hidden">
           {items.map((item, i) => (
             <button
               key={item.id}

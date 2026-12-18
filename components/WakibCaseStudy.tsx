@@ -31,7 +31,7 @@ export default function WakibCaseStudy() {
         <p className="mt-1 text-sm text-muted">{w.context}</p>
       </Reveal>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="mt-12 grid grid-cols-1 gap-10 [&>*]:min-w-0 lg:grid-cols-12 lg:gap-14">
         <Reveal className="lg:col-span-7" stagger={1}>
           <WakibLivePreview
             liveUrl={w.liveUrl}
@@ -69,7 +69,7 @@ export default function WakibCaseStudy() {
                     <span dir="ltr" className="tabular block font-mono text-4xl font-semibold leading-none tracking-tight text-accent md:text-5xl">
                       {r.value}
                     </span>
-                    <span className="mt-2 block text-sm text-muted">{r.label}</span>
+                    <span dir="auto" className="mt-2 block text-sm text-muted">{r.label}</span>
                   </dd>
                 </div>
               ))}

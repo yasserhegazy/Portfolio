@@ -178,7 +178,7 @@ export default function ContactForm({ labels, errors, success }: ContactFormProp
           type="submit"
           disabled={loading}
           aria-busy={loading}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full sm:w-auto bg-btn px-7 text-base font-medium text-btn-fg transition-[background-color,transform] duration-200 ease-out hover:bg-btn-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full sm:w-auto bg-btn px-8 text-base font-medium text-btn-fg transition-[background-color,transform] duration-200 ease-out hover:bg-btn-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {loading && <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />}
           {loading ? labels.sending : labels.send}

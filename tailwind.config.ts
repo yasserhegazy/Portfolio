@@ -26,11 +26,13 @@ const config: Config = {
       },
       borderRadius: {
         card: '12px',
+        panel: '20px',
         input: '8px',
       },
       maxWidth: {
         body: '65ch',
         site: '1120px',
+        'site-wide': '1320px',
       },
       transitionTimingFunction: {
         out: 'cubic-bezier(0.16, 1, 0.3, 1)',

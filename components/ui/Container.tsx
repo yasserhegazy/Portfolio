@@ -5,5 +5,5 @@ interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export default function Container({ as: Tag = 'div', className = '', ...rest }: ContainerProps) {
-  return <Tag className={`mx-auto w-full max-w-site px-5 sm:px-8 ${className}`} {...rest} />;
+  return <Tag className={`mx-auto w-full max-w-site px-5 sm:px-8 2xl:max-w-site-wide ${className}`} {...rest} />;
 }

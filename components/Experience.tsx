@@ -48,10 +48,10 @@ export default function Experience() {
                 data-open={isOpen}
                 className="exp-row group relative grid cursor-pointer gap-4 rounded-card px-3 py-5 transition-colors duration-200 ease-out hover:bg-surface active:bg-surface/70 md:-mx-3 md:grid-cols-12 md:gap-10 md:py-6"
               >
-                <div className="md:col-span-4">
+                <div className="md:col-span-5 lg:col-span-4">
                   <div className="flex items-center gap-3">
                     <CompanyMark id={job.logo} name={job.company} />
-                    <span className="text-lg font-semibold text-foreground">{job.company}</span>
+                    <span className="min-w-0 text-lg font-semibold text-foreground md:text-balance">{job.company}</span>
                   </div>
                   <p className="mt-2 text-sm text-muted md:ms-[52px] md:mt-1">{job.dates}</p>
                   <p className="mt-0.5 hidden text-sm text-muted md:ms-[52px] md:block">
@@ -59,7 +59,7 @@ export default function Experience() {
                   </p>
                 </div>
 
-                <div className="md:col-span-8">
+                <div className="md:col-span-7 lg:col-span-8">
                   <h3>
                     <button
                       type="button"
@@ -70,13 +70,13 @@ export default function Experience() {
                         e.stopPropagation();
                         setOpen(isOpen ? null : job.id);
                       }}
-                      className="flex w-full items-start justify-between gap-4 rounded-input text-start text-lg font-semibold text-foreground"
+                      className="flex w-full items-start justify-between min-h-11 gap-4 rounded-input py-2 text-start text-lg font-semibold text-foreground"
                     >
-                      <span>{job.title}</span>
+                      <span dir="auto">{job.title}</span>
                       <span className="sr-only">{isOpen ? t.collapse : t.expand}</span>
                       <ChevronDown
                         aria-hidden="true"
-                        className={`mt-1 h-5 w-5 shrink-0 text-muted transition-transform duration-300 ease-out group-hover:text-foreground ${
+                        className={`mt-0.5 h-5 w-5 shrink-0 text-muted transition-transform duration-300 ease-out group-hover:text-foreground ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       />
@@ -94,7 +94,7 @@ export default function Experience() {
                         className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-accent"
                       />
                     </span>{' '}
-                    {job.outcome.text}
+                    <bdi>{job.outcome.text}</bdi>
                   </p>
                 </div>
               </div>
@@ -112,25 +112,25 @@ export default function Experience() {
                     transition={reduce ? { duration: 0 } : { duration: 0.35, ease: EASE }}
                     className="overflow-hidden md:grid md:grid-cols-12 md:gap-10"
                   >
-                    <div className="px-3 pb-6 md:col-span-8 md:col-start-5">
+                    <div className="px-3 pb-6 md:col-span-7 md:col-start-6 lg:col-span-8 lg:col-start-5">
                     <p className="mb-4 text-sm text-muted md:hidden">
                       {job.type} · {job.mode}
                     </p>
                     <ul className="space-y-2">
                       {job.bullets.map((b) => (
                         <li key={b} className="max-w-body text-[15px] leading-relaxed text-foreground">
-                          {b}
+                          <bdi>{b}</bdi>
                         </li>
                       ))}
                     </ul>
                     <ul className="mt-3 space-y-3 border-t border-border pt-3">
                       {job.details.map((d) => (
                         <li key={d} className="max-w-body text-[15px] leading-relaxed text-muted">
-                          {d}
+                          <bdi>{d}</bdi>
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-4 text-sm text-muted">{job.stack}</p>
+                    <p dir="auto" className="mt-4 text-sm text-muted">{job.stack}</p>
                     </div>
                   </m.div>
                 )}

@@ -17,7 +17,7 @@ export default function Education() {
   return (
     <aside
       aria-labelledby="education-heading"
-      className="relative isolate flex flex-col overflow-hidden rounded-card border border-[color-mix(in_srgb,var(--accent)_35%,var(--border))] bg-surface p-5 md:p-6"
+      className="relative isolate flex flex-col overflow-hidden rounded-panel border border-[color-mix(in_srgb,var(--accent)_35%,var(--border))] bg-surface p-5 md:p-7"
     >
       <span
         aria-hidden="true"

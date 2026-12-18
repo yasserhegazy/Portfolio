@@ -2,7 +2,6 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 1.25rem;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -25,11 +24,16 @@
   line-height: 0.9;
   letter-spacing: -0.04em;
   font-size: 3rem;
-  color: color-mix(in srgb, var(--foreground) 22%, transparent);
+  color: color-mix(in srgb, var(--foreground) 24%, transparent);
   transition: color 250ms ease;
 }
-.flow-cell:hover .flow-num {
-  color: var(--accent);
+@media (hover: hover) {
+  .flow-cell:not(.flow-cell--accent):hover .flow-num {
+    color: color-mix(in srgb, var(--foreground) 24%, transparent);
+  }
+}
+.flow-body {
+  margin-top: auto;
 }
 .flow-cell--accent .flow-num {
   color: var(--accent);

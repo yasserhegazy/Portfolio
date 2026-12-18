@@ -198,6 +198,8 @@ body::after {
 .hero-light {
   background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 20%, transparent), transparent 100%);
   opacity: 0.55;
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
 }
 :root.light .hero-light {
   opacity: 0.35;

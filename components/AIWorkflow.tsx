@@ -19,13 +19,13 @@ export default function AIWorkflow() {
         </h2>
       </div>
 
-      <ol className="flow-grid grid grid-cols-2 gap-3 md:gap-5">
+      <ol className="flow-grid grid grid-cols-2 auto-rows-fr gap-3 md:gap-5">
         {w.steps.map((s, i) => (
           <Reveal as="li" key={s.key} stagger={i} className={`flow-cell ${i === 2 ? 'flow-cell--accent' : ''}`}>
             <span aria-hidden className="flow-num font-mono" dir="ltr">
               {String(i + 1).padStart(2, '0')}
             </span>
-            <div>
+            <div className="flow-body">
               <h3 className="text-base font-semibold text-foreground md:text-2xl">{s.label}</h3>
               <p className="mt-1.5 text-[13px] leading-snug text-muted md:mt-2 md:max-w-sm md:text-base md:leading-relaxed">
                 {s.value}

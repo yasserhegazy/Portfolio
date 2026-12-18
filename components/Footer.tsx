@@ -12,7 +12,7 @@ const EMAIL = 'mailto:yasseranahegazy@gmail.com';
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 const textLink = `rounded-sm text-muted transition-colors duration-200 ease-out hover:text-foreground ${focusRing}`;
-const iconLink = `inline-flex size-10 items-center justify-center rounded-full border border-border text-muted transition-[color,border-color,transform] duration-200 ease-out hover:border-accent hover:text-foreground active:scale-[0.96] ${focusRing}`;
+const iconLink = `inline-flex size-11 items-center justify-center rounded-full border border-border text-muted transition-[color,border-color,transform] duration-200 ease-out hover:border-accent hover:text-foreground active:scale-[0.96] ${focusRing}`;
 const colTitle = 'text-sm font-medium text-foreground';
 
 export default function Footer() {
@@ -35,9 +35,9 @@ export default function Footer() {
         className="pointer-events-none absolute inset-x-[15%] top-0 h-px bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--accent)_60%,transparent)] to-transparent"
       />
       <Container>
-        <div className="grid gap-12 md:grid-cols-12 md:gap-8">
+        <div className="grid items-start gap-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8 lg:grid-cols-12">
           {/* About */}
-          <div className="md:col-span-6 lg:col-span-5">
+          <div className="lg:col-span-5">
             <p className="text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl">{t.hero.name}</p>
             <p className="mt-2 text-lg text-accent">{t.hero.role}</p>
             <p className="mt-5 max-w-body leading-relaxed text-muted">{f.bio}</p>
@@ -52,7 +52,7 @@ export default function Footer() {
           </div>
 
           {/* Explore */}
-          <nav aria-label={f.exploreTitle} className="md:col-span-2 lg:col-start-7">
+          <nav aria-label={f.exploreTitle} className="lg:col-span-2 lg:col-start-7">
             <p className={colTitle}>{f.exploreTitle}</p>
             <ul className="mt-4 space-y-3 text-[15px]">
               {explore.map((l) => (
@@ -66,7 +66,7 @@ export default function Footer() {
           </nav>
 
           {/* Now */}
-          <div className="md:col-span-4 lg:col-span-4">
+          <div className="lg:col-span-4">
             <p className={colTitle}>{f.nowTitle}</p>
             <dl className="mt-4 space-y-4">
               {f.now.map((n) => (
@@ -93,7 +93,7 @@ export default function Footer() {
             </a>
             <a
               href="#home"
-              className={`ms-2 inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm text-foreground transition-[border-color,transform] duration-200 ease-out hover:border-accent active:scale-[0.98] ${focusRing}`}
+              className={`ms-2 inline-flex h-11 items-center gap-2 rounded-full border border-border px-4 text-sm text-foreground transition-[border-color,transform] duration-200 ease-out hover:border-accent active:scale-[0.98] ${focusRing}`}
             >
               <ArrowUp aria-hidden="true" className="size-4" />
               {f.top}

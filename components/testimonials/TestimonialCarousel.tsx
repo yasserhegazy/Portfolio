@@ -83,8 +83,8 @@ export default function TestimonialCarousel({ items, dotLabel }: Props) {
               }`}
             >
               <figure
-                className={`relative flex h-full flex-col overflow-hidden rounded-[20px] border border-border bg-surface ${
-                  featured ? 'p-6 md:p-10' : 'p-6'
+                className={`relative flex h-full flex-col overflow-hidden rounded-panel border border-border bg-surface ${
+                  featured ? 'justify-between p-6 md:p-10' : 'justify-between p-6'
                 }`}
               >
                 {featured && (
@@ -103,15 +103,15 @@ export default function TestimonialCarousel({ items, dotLabel }: Props) {
                   {'\u201C'}
                 </span>
                 <blockquote
-                  className={`relative mt-2 text-foreground ${
+                  className={`relative mt-2 flex-1 text-foreground ${
                     featured
-                      ? 'text-xl font-medium leading-snug tracking-tight text-pretty md:text-3xl md:leading-[1.25]'
+                      ? 'text-2xl font-medium leading-snug tracking-tight text-pretty md:text-3xl md:leading-[1.25] 2xl:text-4xl 2xl:leading-[1.2]'
                       : 'text-base leading-relaxed text-pretty'
                   }`}
                 >
                   <p>{item.quote}</p>
                 </blockquote>
-                <figcaption className={`relative mt-auto flex items-center gap-3 border-t border-border ${featured ? 'pt-6 mt-8' : 'pt-5 mt-6'}`}>
+                <figcaption className={`relative flex items-center gap-3 border-t border-border ${featured ? 'pt-6 mt-8' : 'pt-5 mt-6'}`}>
                   <Avatar name={item.name} large={featured} />
                   <span className="min-w-0 text-sm">
                     <span className="block font-medium text-foreground">{item.name}</span>
@@ -134,7 +134,7 @@ export default function TestimonialCarousel({ items, dotLabel }: Props) {
             aria-label={dotLabel(i, items.length)}
             aria-current={active === i ? 'true' : undefined}
             onClick={() => go(i)}
-            className="group flex size-8 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="group flex size-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <span
               className={`block h-2 rounded-full transition-[width,background-color] duration-300 ease-out motion-reduce:transition-none ${

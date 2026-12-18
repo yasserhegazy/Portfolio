@@ -6,7 +6,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations';
 import Button from '@/components/ui/Button';
 
-/** Mobile-only sticky Download CV bar. Appears once the hero has scrolled out of view. */
+/** Mobile-only floating Download CV pill. Shows after the hero, hides over contact and footer. */
 export default function FloatingActions() {
   const { language } = useLanguage();
   const t = translations[language].floating;
@@ -14,27 +14,49 @@ export default function FloatingActions() {
 
   useEffect(() => {
     const hero = document.getElementById('home');
-    if (!hero) {
-      setVisible(true);
-      return;
+    const state = { pastHero: !hero, overEnd: false };
+    const update = () => setVisible(state.pastHero && !state.overEnd);
+    const observers: IntersectionObserver[] = [];
+    if (hero) {
+      const o = new IntersectionObserver(
+        ([e]) => {
+          state.pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+          update();
+        },
+        { threshold: 0 }
+      );
+      o.observe(hero);
+      observers.push(o);
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => setVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+    const inView = new Set<Element>();
+    const end = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+        state.overEnd = inView.size > 0;
+        update();
+      },
       { threshold: 0 }
     );
-    observer.observe(hero);
-    return () => observer.disconnect();
+    ['contact'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) end.observe(el);
+    });
+    const footer = document.querySelector('footer');
+    if (footer) end.observe(footer);
+    observers.push(end);
+    update();
+    return () => observers.forEach((o) => o.disconnect());
   }, []);
 
   return (
     <div
       aria-hidden={!visible}
       inert={!visible}
-      className={`print:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md transition-[transform,opacity] duration-300 ease-out md:hidden ${
-        visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-full opacity-0'
+      className={`print:hidden fixed bottom-4 end-4 z-40 pb-[env(safe-area-inset-bottom)] transition-[transform,opacity] duration-300 ease-out md:hidden ${
+        visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
     >
-      <Button href="/cv/Yasser-Hegazy-CV.pdf" download size="md" className="w-full">
+      <Button href="/cv/Yasser-Hegazy-CV.pdf" download size="md" className="shadow-lg shadow-black/20">
         <Download className="h-4 w-4" aria-hidden="true" />
         {t.downloadCV}
       </Button>

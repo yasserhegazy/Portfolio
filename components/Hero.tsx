@@ -14,19 +14,19 @@ const GITHUB = 'https://github.com/yasserhegazy';
 const EMAIL = 'mailto:yasseranahegazy@gmail.com';
 
 const iconLink =
-  'inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition-colors duration-200 ease-out hover:border-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+  'inline-flex size-11 items-center justify-center rounded-full border border-border text-muted transition-colors duration-200 ease-out hover:border-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 export default function Hero() {
   const { language } = useLanguage();
   const h = translations[language].hero;
 
   return (
-    <section id="home" aria-labelledby="hero-name" className="pt-6 pb-14 md:pt-20 md:pb-20">
-      <Container>
+    <section id="home" aria-labelledby="hero-name" className="pt-6 pb-14 md:pt-20 md:pb-20 [@media(max-height:800px)]:pt-3 md:[@media(max-height:800px)]:pt-6 md:[@media(max-height:800px)]:pb-10 [@media(min-height:1100px)]:flex [@media(min-height:1100px)]:min-h-[70dvh] [@media(min-height:1100px)]:items-center">
+      <Container className="w-full">
         <div className="grid grid-cols-12 items-center gap-y-0 md:gap-x-10 md:gap-y-6">
           <div className="relative col-span-12 md:order-2 md:col-span-5">
             <div aria-hidden="true" className="hero-light pointer-events-none absolute -inset-8 md:-inset-14" />
-            <Reveal immediate className="portrait-frame relative isolate mx-auto aspect-[4/5] max-h-[56vh] w-full overflow-hidden rounded-card border border-border bg-surface md:max-h-none">
+            <Reveal immediate className="portrait-frame relative isolate mx-auto aspect-[4/5] max-h-[46svh] w-full overflow-hidden rounded-card border border-border bg-surface md:max-h-none">
               <Image
                 src="/images/profile.jpg"
                 alt={h.portraitAlt}
@@ -40,20 +40,27 @@ export default function Hero() {
             </Reveal>
           </div>
 
-          <div className="relative z-10 col-span-12 -mt-16 min-w-0 md:order-1 md:col-span-7 md:mt-0">
+          <div className="relative z-10 col-span-12 -mt-14 min-w-0 min-[390px]:-mt-16 md:order-1 md:col-span-7 md:mt-0">
             <Reveal immediate stagger={0}>
               <h1
                 id="hero-name"
-                className="text-[clamp(3rem,9vw,3.75rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground md:text-[clamp(3.75rem,7.2vw,6rem)] rtl:tracking-normal"
+                className="text-[clamp(2.5rem,9vw,3.75rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground min-[390px]:text-[clamp(3rem,9vw,3.75rem)] md:text-[clamp(3.75rem,7.2vw,6rem)] 2xl:text-[6.5rem] rtl:leading-[1.15] rtl:tracking-normal"
               >
                 {h.name}
               </h1>
             </Reveal>
             <Reveal immediate stagger={1}>
-              <p className="mt-4 text-xl text-muted">
+              <p className="mt-4 text-xl text-muted rtl:mt-5 rtl:leading-relaxed">
                 <span className="text-foreground">{h.role}</span>
-                <span className="mx-2" aria-hidden="true">·</span>
-                <span className="text-base">{h.location}</span>
+                <span className="mx-2 hidden sm:inline" aria-hidden="true">·</span>
+                <span className="mt-1 block text-base sm:mt-0 sm:inline">
+                  {h.location.split(/(?<=[,،]) /).map((part, i, a) => (
+                    <span key={i}>
+                      <span className="whitespace-nowrap">{part}</span>
+                      {i < a.length - 1 ? ' ' : ''}
+                    </span>
+                  ))}
+                </span>
               </p>
             </Reveal>
             <Reveal immediate stagger={2}>

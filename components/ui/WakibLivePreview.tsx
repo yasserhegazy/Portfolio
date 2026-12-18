@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
@@ -21,6 +21,16 @@ const CYCLE_MS = 4000;
 export default function WakibLivePreview({ liveUrl, badge, openLabel, hint, shots }: Props) {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
+  const [inView, setInView] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const go = useCallback(
     (i: number) => setActive(((i % shots.length) + shots.length) % shots.length),
@@ -28,15 +38,15 @@ export default function WakibLivePreview({ liveUrl, badge, openLabel, hint, shot
   );
 
   useEffect(() => {
-    if (reduce || shots.length < 2) return;
+    if (reduce || !inView || shots.length < 2) return;
     const id = setInterval(() => setActive((a) => (a + 1) % shots.length), CYCLE_MS);
     return () => clearInterval(id);
-  }, [reduce, shots.length]);
+  }, [reduce, inView, shots.length]);
 
   const current = shots[active];
 
   return (
-    <div className="overflow-hidden rounded-card border border-border bg-surface">
+    <div ref={rootRef} className="overflow-hidden rounded-card border border-border bg-surface">
       <div className="flex items-center gap-3 border-b border-border px-4 py-2.5">
         <span dir="ltr" className="min-w-0 flex-1 truncate font-mono text-xs text-muted">
           www.wakib.ai
@@ -84,8 +94,8 @@ export default function WakibLivePreview({ liveUrl, badge, openLabel, hint, shot
         </div>
       </a>
 
-      <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-3">
-        <div className="flex items-center gap-1" role="tablist" aria-label={hint}>
+      <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-1">
+        <div className="flex items-center" role="tablist" aria-label={hint}>
           {shots.map((s, i) => (
             <button
               key={s.src}
@@ -94,7 +104,7 @@ export default function WakibLivePreview({ liveUrl, badge, openLabel, hint, shot
               aria-selected={i === active}
               aria-label={s.caption}
               onClick={() => go(i)}
-              className="group/tab flex h-6 items-center px-1"
+              className="group/tab flex h-11 min-w-11 items-center justify-center px-2"
             >
               <span
                 className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out ${

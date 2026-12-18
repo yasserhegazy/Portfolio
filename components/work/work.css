@@ -119,13 +119,13 @@
   }
 }
 
-/* dots: 24px hit area around a small visual dot */
+/* dots: 44px hit area around a small visual dot */
 .work-dot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
 }
 .work-dot > span {

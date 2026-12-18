@@ -6,6 +6,7 @@ import { translations } from '@/translations';
 import Section from '@/components/ui/Section';
 import Reveal from '@/components/ui/Reveal';
 import Education from '@/components/Education';
+import { Database, Zap, Route, ChartLine, GitBranch } from 'lucide-react';
 import CapabilityTile, { type ToolSlot } from '@/components/skills/CapabilityTile';
 
 /**
@@ -14,31 +15,29 @@ import CapabilityTile, { type ToolSlot } from '@/components/skills/CapabilityTil
  */
 const GROUP_VISUALS: Record<
   string,
-  { slots: ToolSlot[]; variant: 'tinted' | 'plain' | 'hatch' | 'dots'; watermark?: string; large?: boolean; className: string }
+  { slots: ToolSlot[]; variant: 'tinted' | 'plain'; large?: boolean; className: string }
 > = {
   llm: {
-    slots: [{ slugs: ['langgraph'] }, { slugs: [], label: 'RAG' }, { slugs: [] }, { slugs: [] }],
+    slots: [{ slugs: ['langgraph'] }, { slugs: [], label: 'RAG', icon: Database }, { slugs: [], icon: Zap }, { slugs: [], icon: Route }],
     variant: 'tinted',
-    watermark: 'langgraph',
     large: true,
-    className: 'lg:col-span-4',
+    className: 'md:col-span-2 lg:col-span-4',
   },
   backend: {
     slots: [{ slugs: ['python', 'fastapi'] }, { slugs: ['laravel'] }, { slugs: ['postgresql'] }, { slugs: ['redis'] }],
     variant: 'plain',
-    className: 'lg:col-span-2',
+    className: 'md:col-span-1 lg:col-span-2',
   },
   cloud: {
-    slots: [{ slugs: [], wordmark: true }, { slugs: [] }, { slugs: ['docker'] }, { slugs: ['githubactions'] }],
-    variant: 'hatch',
-    className: 'lg:col-span-2',
+    slots: [{ slugs: [], wordmark: true }, { slugs: [], icon: ChartLine }, { slugs: ['docker'] }, { slugs: [], icon: GitBranch }],
+    variant: 'plain',
+    className: 'md:col-span-1 lg:col-span-2',
   },
   frontend: {
     slots: [{ slugs: ['nextdotjs'] }, { slugs: ['react'] }, { slugs: ['typescript'] }, { slugs: ['tailwindcss'] }],
-    variant: 'dots',
-    watermark: 'nextdotjs',
+    variant: 'plain',
     large: true,
-    className: 'lg:col-span-4',
+    className: 'md:col-span-1 lg:col-span-4',
   },
 };
 
@@ -54,9 +53,9 @@ export default function Skills() {
         </h2>
       </Reveal>
 
-      <div className="mt-10 grid gap-4 md:mt-14 lg:grid-cols-6 lg:gap-5">
+      <div className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-6 lg:gap-5">
         {t.groups.map((g, i) => {
-          const v = GROUP_VISUALS[g.id] ?? { slots: [], variant: 'plain' as const, className: 'lg:col-span-2' };
+          const v = GROUP_VISUALS[g.id] ?? { slots: [], variant: 'plain' as const, className: 'md:col-span-1 lg:col-span-2' };
           return (
             <Reveal key={g.id} stagger={i} className={`flex ${v.className} [&>*]:w-full`}>
               <CapabilityTile
@@ -67,13 +66,12 @@ export default function Skills() {
                 evidenceId={g.evidenceId}
                 evidenceLabel={t.evidenceLabel}
                 variant={v.variant}
-                watermark={v.watermark}
                 large={v.large}
               />
             </Reveal>
           );
         })}
-        <Reveal delay={0.1} className="flex lg:col-span-2 lg:col-start-5 lg:row-span-3 lg:row-start-1 [&>*]:w-full">
+        <Reveal delay={0.1} className="flex md:col-span-1 lg:col-span-2 lg:col-start-5 lg:row-span-3 lg:row-start-1 [&>*]:w-full">
           <Education />
         </Reveal>
       </div>

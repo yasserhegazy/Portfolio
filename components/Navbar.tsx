@@ -71,8 +71,8 @@ export default function Navbar() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const iconBtn = `inline-flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors duration-200 ease-out hover:text-foreground ${focusRing}`;
-  const langBtn = `inline-flex h-10 items-center rounded-full px-3 text-sm text-muted transition-colors duration-200 ease-out hover:text-foreground ${focusRing}`;
+  const iconBtn = `inline-flex size-11 items-center justify-center rounded-full text-muted transition-colors duration-200 ease-out hover:text-foreground ${focusRing}`;
+  const langBtn = `inline-flex h-11 items-center rounded-full px-3 text-sm text-muted transition-colors duration-200 ease-out hover:text-foreground ${focusRing}`;
 
   return (
     <header className="print:hidden sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
@@ -92,7 +92,7 @@ export default function Navbar() {
                 key={l.id}
                 href={`#${l.id}`}
                 aria-current={isActive ? 'true' : undefined}
-                className={`rounded-full px-3 py-2 text-sm transition-colors duration-200 ease-out ${focusRing} ${
+                className={`inline-flex min-h-11 flex-col justify-center rounded-full px-3 py-1.5 text-sm transition-colors duration-200 ease-out ${focusRing} ${
                   isActive ? 'bg-surface text-foreground' : 'text-muted hover:text-foreground'
                 }`}
               >
@@ -120,7 +120,7 @@ export default function Navbar() {
           <button type="button" onClick={toggleTheme} className={iconBtn} aria-label={t.nav.theme}>
             {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
           </button>
-          <Button href={CV_HREF} download size="sm" className="ms-2 hidden md:inline-flex">
+          <Button href={CV_HREF} download size="md" className="ms-2 hidden md:inline-flex">
             <Download className="h-4 w-4" aria-hidden="true" />
             {t.nav.downloadCV}
           </Button>
@@ -151,7 +151,7 @@ export default function Navbar() {
               href={`#${l.id}`}
               onClick={() => setOpen(false)}
               aria-current={active === l.id ? 'true' : undefined}
-              className={`rounded-input py-3 text-base ${focusRing} ${
+              className={`flex min-h-11 items-center rounded-input py-3 text-base ${focusRing} ${
                 active === l.id ? 'text-accent' : 'text-foreground'
               }`}
             >
