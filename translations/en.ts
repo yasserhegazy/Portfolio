@@ -444,6 +444,15 @@ export const en = {
   },
   footer: {
     copyright: '© 2026 Yasser Hegazy',
+    bio: 'I turn messy business problems into AI products people use every day, from multi-agent pipelines to cloud cost cuts. Engineer first, always thinking about the business value.',
+    status: 'Open to AI product engineering roles',
+    exploreTitle: 'Explore',
+    nowTitle: 'Now',
+    now: [
+      { label: 'Teaching Assistant', detail: 'Islamic University of Gaza' },
+      { label: 'Building with', detail: 'LangGraph, RAG, FastAPI, AWS' },
+      { label: 'Based in', detail: 'Palestine, working remotely' },
+    ],
     top: 'Back to top',
     source: 'Source',
     linkedin: 'LinkedIn',
