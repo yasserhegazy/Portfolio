@@ -246,3 +246,50 @@ Verified clean: no hex colours in components, no em-dashes, no `outline-none`, n
 Proposed execution: E1, E3, E6 and E9 go in the build-fix commit (small and safe). E2 and E5 go with the polish pass after screenshots, because they are visual judgement calls to confirm with the user. E4 and E10 are quick wins. E7 is a follow-up.
 
 **Part 6 status:** E1, E2, E3, E4, E5, E6, E9 and E10 are done. E7 (ship only the active language) is a follow-up after the PR.
+
+---
+
+# Part 7: Visual upgrade v4 ("bold but professional")
+
+User feedback after v3: "too simple, looks AI generated, mobile view is not good". Decisions (2026-12-18):
+bold but professional, collapse + swipe on mobile, monochrome tech logos, 5 Sonnet agents.
+
+## Global rules (unchanged from Part 2, still binding)
+Dark default + light theme, one teal accent, Geist / Geist Mono / Plex Arabic, logical CSS only (ms/me/ps/pe/start/end),
+RTL must work, zero em/en dashes, no glow blobs, no gradient text, no custom cursor, max 2 eyebrows on the page,
+reduced motion respected (MotionConfig reducedMotion="user" + CSS media query), no window scroll listeners
+(use IntersectionObserver / framer useScroll / CSS scroll-driven), animate only transform/opacity, no new npm packages,
+lucide-react stays the icon set, Reveal (components/ui/Reveal.tsx) for in-view fades, `immediate` prop only above the fold.
+
+## Goals
+- Every section gets ONE memorable visual moment; no two sections share a layout family.
+- Mobile page length roughly halved (currently ~12,000px at 390px wide).
+- Section vertical spacing: mobile py-16, desktop py-24/28 (Section.tsx).
+- Still fast: no heavy libs, images via next/image with sizes, below-fold images lazy.
+
+## Per-section spec
+1. Hero + nav + global (Agent A)
+   - Mobile: portrait becomes a large image (full container width, aspect 4/5, max-h ~60vh) with a teal duotone edge treatment, name overlapping its bottom edge; desktop keeps split but portrait gets the duotone frame and a soft teal radial light behind it (static, not a blob animation).
+   - Oversized name clamp up to ~96px on desktop, tight tracking.
+   - Proof strip numbers count up once (CountUp exists) and sit in a bordered band with surface background.
+   - Fine grain overlay: fixed, pointer-events-none pseudo element on body, ~3% opacity, dark theme only.
+   - FloatingActions mobile CV bar only appears after the hero leaves the viewport (IntersectionObserver), so the CV CTA is not shown twice on first screen.
+2. Experience + WAKIB (Agent B)
+   - Experience on mobile: rows collapsed by default (company, role, the metric line only); tap to expand. Desktop: first row open, others collapsed. Smooth height expand (framer AnimatePresence height auto), metric gets a one-time accent underline sweep when it enters view.
+   - Company monograms get a stronger treatment (teal-tinted square, mono letters).
+   - WAKIB: pipeline steps draw a connecting line on scroll (`.pipeline-path`, CSS scroll-driven or IO + transform scaleX/scaleY). On mobile the 6 steps become a horizontal scroll-snap strip of compact chips instead of a tall vertical list. Results numbers larger.
+3. Projects + AI workflow (Agent C)
+   - Featured work cards: spotlight border following the pointer on desktop (`.work-card` with --mx/--my set via pointermove on the card itself, CSS radial-gradient border mask), subtle image zoom on hover.
+   - Mobile: the 4 featured projects become a horizontal scroll-snap carousel (cards ~85% width, peek of next card, snap-mandatory, visible scroll position dots that are real buttons with aria-labels). Must work in RTL.
+   - AI workflow: replace thin timeline with 4 big-number steps (01..04 in large mono outline/accent type is NOT allowed as section numbering eyebrow, but large step numerals inside the content are fine) in a 2x2 bento on desktop with one tinted cell; mobile 2x2 compact grid.
+4. Skills + Education (Agent D)
+   - Bento grid: 4 capability tiles of different sizes; each tile shows monochrome logos from /public/icons/tech/*.svg (render as CSS mask with bg-current so they follow the theme; label each with sr-only or visible name), the capability title, and its proof link. AWS has no icon: show "AWS" as a mono wordmark chip.
+   - Available icons: python fastapi laravel php postgresql mysql redis docker kubernetes nextdotjs react typescript tailwindcss langchain langgraph githubactions supabase whatsapp git.
+   - Education becomes its own card in the bento: large GPA 92.54 + Ranked 4th, degree, graduation project, certifications top 3 + "+6 more" disclosure (keep CertDisclosure).
+5. Testimonials + Contact + Footer (Agent E)
+   - Testimonials: one featured large quote (Ramahi) with big typographic quote mark in accent, plus two smaller ones; initials avatars (teal-tinted circles). Mobile: horizontal swipe carousel with snap.
+   - Contact: the whole block sits in one elevated panel (surface bg, border, rounded-card larger radius, soft teal light in one corner, static). Left: headline (keep current copy), lead, email + copy, links. Right: form. Mobile: panel full width, form below, inputs comfortable (h-12).
+   - Footer: bigger closing line with name + role, links, back-to-top link.
+
+## Translations
+Agents must NOT edit translations/*.ts (parallel edits clobber). Reuse existing keys. If a new string is required, hardcode nothing: report the key + EN + AR text in the final report and the lead adds it.
