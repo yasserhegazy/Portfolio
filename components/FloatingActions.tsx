@@ -1,122 +1,65 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Download } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations';
-import { Mail, Linkedin, MessageCircle, Plus, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import Button from '@/components/ui/Button';
 
+/** Mobile-only floating Download CV pill. Shows after the hero, hides over contact and footer. */
 export default function FloatingActions() {
   const { language } = useLanguage();
-  const t = translations[language];
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  const actions = [
-    {
-      icon: Mail,
-      label: t.floating.contact,
-      href: '#contact',
-      bg: 'bg-accent-500 hover:bg-accent-600',
-      iconColor: 'text-white',
-    },
-    {
-      icon: Linkedin,
-      label: t.floating.linkedin,
-      href: 'https://www.linkedin.com/in/yasser-hegazy-134794248/',
-      target: '_blank',
-      bg: 'bg-blue-600 hover:bg-blue-700',
-      iconColor: 'text-white',
-    },
-    {
-      icon: MessageCircle,
-      label: t.floating.whatsapp,
-      href: 'https://api.whatsapp.com/send/?phone=970567777368',
-      target: '_blank',
-      bg: 'bg-green-500 hover:bg-green-600',
-      iconColor: 'text-white',
-    },
-  ];
+  const t = translations[language].floating;
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
-
-    const close = () => setOpen(false);
-    const onPointerDown = (e: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) close();
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
-    };
-
-    document.addEventListener('pointerdown', onPointerDown);
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open]);
-
-  const scrollToContact = (href: string) => {
-    if (href.startsWith('#')) {
-      const element = document.querySelector(href);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
+    const hero = document.getElementById('home');
+    const state = { pastHero: !hero, overEnd: false };
+    const update = () => setVisible(state.pastHero && !state.overEnd);
+    const observers: IntersectionObserver[] = [];
+    if (hero) {
+      const o = new IntersectionObserver(
+        ([e]) => {
+          state.pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+          update();
+        },
+        { threshold: 0 }
+      );
+      o.observe(hero);
+      observers.push(o);
     }
-  };
+    const inView = new Set<Element>();
+    const end = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target)));
+        state.overEnd = inView.size > 0;
+        update();
+      },
+      { threshold: 0 }
+    );
+    ['contact'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) end.observe(el);
+    });
+    const footer = document.querySelector('footer');
+    if (footer) end.observe(footer);
+    observers.push(end);
+    update();
+    return () => observers.forEach((o) => o.disconnect());
+  }, []);
 
   return (
     <div
-      ref={rootRef}
-      className={`fixed ${language === 'ar' ? 'left-6' : 'right-6'} bottom-6 z-40 flex flex-col items-end gap-3`}
+      aria-hidden={!visible}
+      inert={!visible}
+      className={`print:hidden fixed bottom-4 end-4 z-40 pb-[env(safe-area-inset-bottom)] transition-[transform,opacity] duration-300 ease-out md:hidden ${
+        visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+      }`}
     >
-      <AnimatePresence>
-        {open &&
-          actions.map((action, index) => (
-            <motion.a
-              key={action.label}
-              href={action.href}
-              target={action.target}
-              onClick={(e) => {
-                setOpen(false);
-                if (action.href.startsWith('#')) {
-                  e.preventDefault();
-                  scrollToContact(action.href);
-                }
-              }}
-              initial={{ opacity: 0, scale: 0.6, y: 10 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.6, y: 10 }}
-              transition={{ delay: index * 0.05 }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className={`flex items-center gap-2.5 ${language === 'ar' ? 'pl-4 pr-2' : 'pr-4 pl-2'} py-2 rounded-full shadow-xl ${action.bg} transition-colors duration-300`}
-            >
-              <span className={`grid place-items-center w-9 h-9 rounded-full bg-black/15 shrink-0`}>
-                <action.icon className={`w-4 h-4 ${action.iconColor}`} />
-              </span>
-              <span className={`font-mono text-xs whitespace-nowrap ${action.iconColor}`}>
-                {action.label}
-              </span>
-            </motion.a>
-          ))}
-      </AnimatePresence>
-
-      <motion.button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1, rotate: open ? 45 : 0 }}
-        transition={{ delay: open ? 0 : 1 }}
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.92 }}
-        className="grid place-items-center w-14 h-14 rounded-full shadow-xl hover:shadow-2xl bg-primary-500 hover:bg-primary-600 text-[#0c0a09] transition-colors duration-300"
-        aria-label={open ? t.floating.close : t.floating.contact}
-        aria-expanded={open}
-      >
-        {open ? <X className="w-6 h-6" /> : <Plus className="w-6 h-6" />}
-      </motion.button>
+      <Button href="/cv/Yasser-Hegazy-CV.pdf" download size="md" className="shadow-lg shadow-black/20">
+        <Download className="h-4 w-4" aria-hidden="true" />
+        {t.downloadCV}
+      </Button>
     </div>
   );
 }

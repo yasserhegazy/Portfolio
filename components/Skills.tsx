@@ -1,63 +1,80 @@
 'use client';
 
+import React from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Brain, Server, Code2, LayoutGrid, Database, CheckCircle2, Wrench } from 'lucide-react';
-import SectionHeader from '@/components/ui/SectionHeader';
+import Section from '@/components/ui/Section';
+import Reveal from '@/components/ui/Reveal';
+import Education from '@/components/Education';
+import { Database, Zap, Route, ChartLine, GitBranch } from 'lucide-react';
+import CapabilityTile, { type ToolSlot } from '@/components/skills/CapabilityTile';
+
+/**
+ * Maps each capability group's tools (by index, same order as translations)
+ * to monochrome icon slugs. Tools without a slug render as plain text chips.
+ */
+const GROUP_VISUALS: Record<
+  string,
+  { slots: ToolSlot[]; variant: 'tinted' | 'plain'; large?: boolean; className: string }
+> = {
+  llm: {
+    slots: [{ slugs: ['langgraph'] }, { slugs: [], label: 'RAG', icon: Database }, { slugs: [], icon: Zap }, { slugs: [], icon: Route }],
+    variant: 'tinted',
+    large: true,
+    className: 'md:col-span-2 lg:col-span-4',
+  },
+  backend: {
+    slots: [{ slugs: ['python', 'fastapi'] }, { slugs: ['laravel'] }, { slugs: ['postgresql'] }, { slugs: ['redis'] }],
+    variant: 'plain',
+    className: 'md:col-span-1 lg:col-span-2',
+  },
+  cloud: {
+    slots: [{ slugs: [], wordmark: true }, { slugs: [], icon: ChartLine }, { slugs: ['docker'] }, { slugs: [], icon: GitBranch }],
+    variant: 'plain',
+    className: 'md:col-span-1 lg:col-span-2',
+  },
+  frontend: {
+    slots: [{ slugs: ['nextdotjs'] }, { slugs: ['react'] }, { slugs: ['typescript'] }, { slugs: ['tailwindcss'] }],
+    variant: 'plain',
+    large: true,
+    className: 'md:col-span-1 lg:col-span-4',
+  },
+};
 
 export default function Skills() {
   const { language } = useLanguage();
-  const t = translations[language];
-  const reduce = useReducedMotion();
-
-  const layers = [
-    { key: 'ai', icon: Brain, items: t.skills.items.ai },
-    { key: 'backend', icon: Server, items: t.skills.items.backend },
-    { key: 'languages', icon: Code2, items: t.skills.items.languages },
-    { key: 'frontend', icon: LayoutGrid, items: t.skills.items.frontend },
-    { key: 'data', icon: Database, items: t.skills.items.data },
-    { key: 'practices', icon: CheckCircle2, items: t.skills.items.practices },
-    { key: 'devops', icon: Wrench, items: t.skills.items.devops },
-  ] as const;
+  const t = translations[language].skills;
 
   return (
-    <section id="skills" className="relative section-padding">
-      <div className="container-custom">
-        <SectionHeader index="06" command="cat stack/*" title={t.skills.title} subtitle={t.skills.subtitle} />
+    <Section id="skills" labelledBy="skills-heading">
+      <Reveal>
+        <h2 id="skills-heading" className="text-3xl font-semibold tracking-tight text-foreground text-balance md:text-4xl">
+          {t.title}
+        </h2>
+      </Reveal>
 
-        <div className="space-y-3">
-          {layers.map((layer, i) => (
-            <motion.div
-              key={layer.key}
-              initial={reduce ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.45, delay: i * 0.06 }}
-              className="panel p-4 md:p-5 grid md:grid-cols-[220px_1fr] gap-3 md:gap-6 md:items-center hover:border-[var(--border-strong)] transition-colors"
-            >
-              <div className="flex items-center gap-3">
-                <span className="grid place-items-center w-9 h-9 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border)]">
-                  <layer.icon className="w-4 h-4 text-primary-500" />
-                </span>
-                <div>
-                  <div className="mono-label text-primary-text/80">{`0${i + 1}`}</div>
-                  <div className="font-semibold text-sm text-foreground">
-                    {t.skills.categories[layer.key]}
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {layer.items.map((item) => (
-                  <span key={item} className="tech-chip">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+      <div className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-6 lg:gap-5">
+        {t.groups.map((g, i) => {
+          const v = GROUP_VISUALS[g.id] ?? { slots: [], variant: 'plain' as const, className: 'md:col-span-1 lg:col-span-2' };
+          return (
+            <Reveal key={g.id} stagger={i} className={`flex ${v.className} [&>*]:w-full`}>
+              <CapabilityTile
+                title={g.title}
+                tools={g.tools}
+                slots={v.slots}
+                evidence={g.evidence}
+                evidenceId={g.evidenceId}
+                evidenceLabel={t.evidenceLabel}
+                variant={v.variant}
+                large={v.large}
+              />
+            </Reveal>
+          );
+        })}
+        <Reveal delay={0.1} className="flex md:col-span-1 lg:col-span-2 lg:col-start-5 lg:row-span-3 lg:row-start-1 [&>*]:w-full">
+          <Education />
+        </Reveal>
       </div>
-    </section>
+    </Section>
   );
 }

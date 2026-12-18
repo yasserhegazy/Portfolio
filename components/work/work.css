@@ -1,0 +1,154 @@
+/* Featured work cards: pointer spotlight border + mobile snap carousel */
+
+.work-card {
+  position: relative;
+  isolation: isolate;
+  transition: border-color 200ms ease, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* spotlight ring: radial gradient revealed only on the 1px border via mask */
+.work-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+/* very faint inner wash that follows the pointer */
+.work-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 7%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover::before,
+  .work-card:hover::after,
+  .work-card:focus-visible::before {
+    opacity: 1;
+  }
+  .work-card:hover {
+    transform: translateY(-2px);
+  }
+  .work-card:hover .work-card__img {
+    transform: scale(1.05);
+  }
+}
+
+.work-card__img {
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- mobile carousel ---- */
+.work-track {
+  display: flex;
+  gap: 0.875rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  padding-inline: 1.25rem;
+  margin-inline: -1.25rem;
+  padding-block-end: 0.25rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.work-track::-webkit-scrollbar {
+  display: none;
+}
+.work-slide {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .work-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    overflow: visible;
+    scroll-snap-type: none;
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+  .work-slide {
+    flex: none;
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+  .work-slide--wide {
+    grid-column: span 2;
+  }
+  .work-slide--last {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 1024px) {
+  .work-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .work-slide--wide {
+    grid-column: span 3;
+  }
+  .work-slide--last {
+    grid-column: span 1;
+  }
+}
+
+/* dots: 44px hit area around a small visual dot */
+.work-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+}
+.work-dot > span {
+  display: block;
+  height: 6px;
+  width: 6px;
+  border-radius: 9999px;
+  background: var(--border);
+  transition: width 250ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease;
+}
+.work-dot[aria-current='true'] > span {
+  width: 20px;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card,
+  .work-card__img,
+  .work-dot > span {
+    transition: none;
+  }
+  .work-card:hover,
+  .work-card:hover .work-card__img {
+    transform: none;
+  }
+}

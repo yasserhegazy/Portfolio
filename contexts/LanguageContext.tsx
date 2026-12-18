@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
 type Language = 'en' | 'ar';
 
@@ -12,29 +12,33 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+function apply(lang: Language) {
+  const el = document.documentElement;
+  el.setAttribute('lang', lang);
+  el.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>('en');
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-    const savedLanguage = localStorage.getItem('language') as Language;
-    if (savedLanguage && (savedLanguage === 'en' || savedLanguage === 'ar')) {
-      setLanguageState(savedLanguage);
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem('language');
+    } catch {}
+    if (saved === 'en' || saved === 'ar') {
+      setLanguageState(saved);
+      apply(saved);
     }
   }, []);
 
-  useEffect(() => {
-    if (mounted) {
-      localStorage.setItem('language', language);
-      document.documentElement.setAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
-      document.documentElement.setAttribute('lang', language);
-    }
-  }, [language, mounted]);
-
-  const setLanguage = (lang: Language) => {
+  const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
-  };
+    apply(lang);
+    try {
+      localStorage.setItem('language', lang);
+    } catch {}
+  }, []);
 
   const dir = language === 'ar' ? 'rtl' : 'ltr';
 

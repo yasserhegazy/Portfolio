@@ -1,0 +1,78 @@
+/* Sits behind every section, so cards and frames cover it where it passes. */
+.page-cable {
+  /* the same blues the hero cable has where it leaves the screen */
+  --edge: #33599c;
+  --low: #3a6cc4;
+  --body: #4886f2;
+  --sheen: #5f9fff;
+  --shine: #69acff;
+  --yarn: rgb(10 24 66 / 0.3);
+  --drop: rgb(1 3 9 / 0.2);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.cable-out .page-cable { opacity: 1; }
+.light .page-cable {
+  --edge: #2854b4;
+  --low: #2f66dc;
+  --body: #3b7cf8;
+  --sheen: #4890ff;
+  --shine: #4e96ff;
+  --yarn: rgb(14 34 96 / 0.26);
+  --drop: rgb(26 43 92 / 0.055);
+}
+.page-cable svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.page-cable i {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+.page-cable path { fill: none; stroke-linejoin: round; }
+.page-cable pattern path { stroke: var(--yarn); }
+.pc-shade { stroke: var(--drop); }
+.pc-d { stop-color: var(--drop); }
+.pc-edge { stroke: var(--edge); }
+.pc-low { stroke: var(--low); }
+.pc-body { stroke: var(--body); }
+.pc-weave { stroke: url(#pc-weave); }
+.pc-sheen { stroke: var(--sheen); opacity: 0.85; }
+.pc-shine { stroke: var(--shine); }
+.pc-m1, .pc-c1 { stop-color: #b9c6da; }
+.pc-m2 { stop-color: #ffffff; }
+.pc-m3 { stop-color: #6c7b95; }
+.pc-c2 { stop-color: #e4ebf6; }
+.pc-c3 { stop-color: #55627b; }
+
+/* What the cable switches on. Without scroll-linked animation everything is simply on. */
+[data-cable='job'] { transition: background-color 0.4s, color 0.4s, border-color 0.4s; }
+.cable-live [data-cable='job'][data-lit] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--btn-fg);
+}
+[data-cable='frame'],
+[data-cable='panel'] {
+  position: relative;
+  transition: border-color 0.5s, box-shadow 0.8s var(--ease-out);
+}
+[data-cable='frame'] img { transition: filter 0.7s var(--ease-out); }
+.cable-live [data-cable='frame']:not([data-lit]) img { filter: brightness(0.5) saturate(0.5); }
+.light .cable-live [data-cable='frame']:not([data-lit]) img { filter: brightness(0.86) saturate(0.35); }
+[data-cable='frame'][data-lit],
+[data-cable='panel'][data-lit] {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+}
+[data-cable='frame'][data-lit] { box-shadow: 0 0 120px -30px color-mix(in srgb, var(--accent) 45%, transparent); }
+.panel-light { transition: opacity 1s var(--ease-out); }
+.cable-live [data-cable='panel']:not([data-lit]) .panel-light { opacity: 0.25; }
