@@ -61,15 +61,15 @@ export default function WakibCaseStudy() {
 
           <Reveal stagger={4}>
             <h3 className="text-sm font-medium text-muted">{w.labels.results}</h3>
-            <dl className="mt-3 flex flex-wrap gap-x-10 gap-y-4">
+            <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border pt-5">
               {w.results.map((r) => (
                 <div key={r.label}>
                   <dt className="sr-only">{r.label}</dt>
                   <dd>
-                    <span dir="ltr" className="tabular block font-mono text-3xl font-medium text-accent">
+                    <span dir="ltr" className="tabular block font-mono text-4xl font-semibold leading-none tracking-tight text-accent md:text-5xl">
                       {r.value}
                     </span>
-                    <span className="mt-1 block text-sm text-muted">{r.label}</span>
+                    <span className="mt-2 block text-sm text-muted">{r.label}</span>
                   </dd>
                 </div>
               ))}

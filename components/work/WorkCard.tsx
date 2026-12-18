@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import type { WorkItem } from './types';
+import './work.css';
 
 interface WorkCardProps {
   item: WorkItem;
@@ -11,17 +12,25 @@ interface WorkCardProps {
 }
 
 /**
- * Whole card is one button. `.work-card` + --mx/--my are hooks for a later
- * pointer spotlight (not implemented here).
+ * Whole card is one button. Pointer position is written straight to CSS vars
+ * (--mx/--my) on the element, so no React state changes per move.
  */
 export default function WorkCard({ item, viewLabel, onOpen }: WorkCardProps) {
   const wide = item.wide;
+  const onMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+  };
   return (
     <button
       type="button"
       onClick={(e) => onOpen(e.currentTarget)}
+      onPointerMove={onMove}
       style={{ '--mx': '50%', '--my': '50%' } as React.CSSProperties}
-      className={`work-card group flex h-full w-full overflow-hidden rounded-card border border-border bg-surface text-start transition-colors duration-200 hover:border-accent ${
+      className={`work-card group flex h-full w-full overflow-hidden rounded-card border border-border bg-surface text-start ${
         wide ? 'flex-col md:flex-row' : 'flex-col'
       }`}
     >
@@ -37,7 +46,7 @@ export default function WorkCard({ item, viewLabel, onOpen }: WorkCardProps) {
           alt={item.title}
           fill
           sizes={wide ? '(min-width: 1024px) 640px, (min-width: 768px) 60vw, 100vw' : '(min-width: 768px) 50vw, 100vw'}
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="work-card__img object-cover"
         />
       </div>
 

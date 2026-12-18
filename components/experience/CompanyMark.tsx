@@ -1,4 +1,5 @@
 import React from 'react';
+import './experience.css';
 
 /**
  * Optional real logos. Existence of a file cannot be checked on the client,
@@ -23,12 +24,13 @@ export default function CompanyMark({ id, name }: { id: string; name: string }) 
   const src = LOGOS[id] ?? null;
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt="" width={24} height={24} className="h-6 w-6 shrink-0 rounded-[6px] object-contain" />;
+    return <img src={src} alt="" width={40} height={40} className="h-10 w-10 shrink-0 rounded-[10px] object-contain" />;
   }
   return (
     <span
       aria-hidden="true"
-      className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] border border-border font-mono text-[10px] font-medium leading-none text-muted"
+      dir="ltr"
+      className="co-mark inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] font-mono text-[13px] font-semibold leading-none tracking-wide transition-colors duration-300"
     >
       {initials(name)}
     </span>

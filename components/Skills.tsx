@@ -1,12 +1,46 @@
 'use client';
 
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations';
 import Section from '@/components/ui/Section';
 import Reveal from '@/components/ui/Reveal';
 import Education from '@/components/Education';
+import CapabilityTile, { type ToolSlot } from '@/components/skills/CapabilityTile';
+
+/**
+ * Maps each capability group's tools (by index, same order as translations)
+ * to monochrome icon slugs. Tools without a slug render as plain text chips.
+ */
+const GROUP_VISUALS: Record<
+  string,
+  { slots: ToolSlot[]; variant: 'tinted' | 'plain' | 'hatch' | 'dots'; watermark?: string; large?: boolean; className: string }
+> = {
+  llm: {
+    slots: [{ slugs: ['langgraph'] }, { slugs: [], label: 'RAG' }, { slugs: [] }, { slugs: [] }],
+    variant: 'tinted',
+    watermark: 'langgraph',
+    large: true,
+    className: 'lg:col-span-4',
+  },
+  backend: {
+    slots: [{ slugs: ['python', 'fastapi'] }, { slugs: ['laravel'] }, { slugs: ['postgresql'] }, { slugs: ['redis'] }],
+    variant: 'plain',
+    className: 'lg:col-span-2',
+  },
+  cloud: {
+    slots: [{ slugs: [], wordmark: true }, { slugs: [] }, { slugs: ['docker'] }, { slugs: ['githubactions'] }],
+    variant: 'hatch',
+    className: 'lg:col-span-2',
+  },
+  frontend: {
+    slots: [{ slugs: ['nextdotjs'] }, { slugs: ['react'] }, { slugs: ['typescript'] }, { slugs: ['tailwindcss'] }],
+    variant: 'dots',
+    watermark: 'nextdotjs',
+    large: true,
+    className: 'lg:col-span-4',
+  },
+};
 
 export default function Skills() {
   const { language } = useLanguage();
@@ -20,45 +54,28 @@ export default function Skills() {
         </h2>
       </Reveal>
 
-      <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-0">
-        <div className="grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:col-span-8 lg:pe-12">
-          {t.groups.map((g, i) => (
-            <Reveal key={g.id} stagger={i}>
-              <h3 className="text-xl font-semibold tracking-tight text-foreground text-balance md:text-2xl">
-                {g.title}
-              </h3>
-              <p className="mt-4 max-w-body font-mono text-[14px] leading-7 text-foreground">
-                {g.tools.map((tool, j) => (
-                  <React.Fragment key={tool}>
-                    {j > 0 && (
-                      <>
-                        {' '}
-                        <span aria-hidden="true" className="px-1 text-muted">
-                          /
-                        </span>{' '}
-                      </>
-                    )}
-                    <span className="whitespace-nowrap">{tool}</span>
-                  </React.Fragment>
-                ))}
-              </p>
-              <a
-                href={`#${g.evidenceId}`}
-                className="group mt-4 inline-flex items-center gap-1 rounded-sm text-sm text-muted transition-colors duration-200 ease-out hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                <span className="sr-only">{t.evidenceLabel}: </span>
-                <span className="tabular">{g.evidence}</span>
-                <ArrowUpRight aria-hidden="true" className="size-3.5 rtl:-scale-x-100" />
-              </a>
+      <div className="mt-10 grid gap-4 md:mt-14 lg:grid-cols-6 lg:gap-5">
+        {t.groups.map((g, i) => {
+          const v = GROUP_VISUALS[g.id] ?? { slots: [], variant: 'plain' as const, className: 'lg:col-span-2' };
+          return (
+            <Reveal key={g.id} stagger={i} className={`flex ${v.className} [&>*]:w-full`}>
+              <CapabilityTile
+                title={g.title}
+                tools={g.tools}
+                slots={v.slots}
+                evidence={g.evidence}
+                evidenceId={g.evidenceId}
+                evidenceLabel={t.evidenceLabel}
+                variant={v.variant}
+                watermark={v.watermark}
+                large={v.large}
+              />
             </Reveal>
-          ))}
-        </div>
-
-        <div className="lg:col-span-4">
-          <Reveal delay={0.1}>
-            <Education />
-          </Reveal>
-        </div>
+          );
+        })}
+        <Reveal delay={0.1} className="flex lg:col-span-2 lg:col-start-5 lg:row-span-3 lg:row-start-1 [&>*]:w-full">
+          <Education />
+        </Reveal>
       </div>
     </Section>
   );

@@ -16,7 +16,7 @@ type Status = 'idle' | 'loading' | 'success' | 'error';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const inputBase =
-  'mt-2 block w-full rounded-input border bg-surface px-4 py-3 text-[15px] text-foreground placeholder:text-muted transition-colors duration-200 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+  'mt-2 block w-full rounded-[10px] border bg-background px-4 py-3 text-base text-foreground placeholder:text-muted transition-colors duration-200 ease-out hover:border-muted focus-visible:border-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 export default function ContactForm({ labels, errors, success }: ContactFormProps) {
   const [values, setValues] = useState({ name: '', email: '', message: '', company: '' });
@@ -119,7 +119,7 @@ export default function ContactForm({ labels, errors, success }: ContactFormProp
             onChange={onChange('name')}
             aria-invalid={fieldErrors.name ? true : undefined}
             aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
-            className={`${inputBase} ${fieldErrors.name ? 'border-accent' : 'border-border'}`}
+            className={`${inputBase} h-12 ${fieldErrors.name ? 'border-accent' : 'border-border'}`}
           />
           {fieldErrors.name && (
             <p id="contact-name-error" className="mt-2 text-sm text-accent">
@@ -141,7 +141,7 @@ export default function ContactForm({ labels, errors, success }: ContactFormProp
             onChange={onChange('email')}
             aria-invalid={fieldErrors.email ? true : undefined}
             aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
-            className={`${inputBase} ${fieldErrors.email ? 'border-accent' : 'border-border'}`}
+            className={`${inputBase} h-12 ${fieldErrors.email ? 'border-accent' : 'border-border'}`}
           />
           {fieldErrors.email && (
             <p id="contact-email-error" className="mt-2 text-sm text-accent">
@@ -178,7 +178,7 @@ export default function ContactForm({ labels, errors, success }: ContactFormProp
           type="submit"
           disabled={loading}
           aria-busy={loading}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-btn px-7 text-base font-medium text-btn-fg transition-[background-color,transform] duration-200 ease-out hover:bg-btn-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full sm:w-auto bg-btn px-7 text-base font-medium text-btn-fg transition-[background-color,transform] duration-200 ease-out hover:bg-btn-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           {loading && <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />}
           {loading ? labels.sending : labels.send}

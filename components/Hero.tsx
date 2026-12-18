@@ -21,31 +21,36 @@ export default function Hero() {
   const h = translations[language].hero;
 
   return (
-    <section id="home" aria-labelledby="hero-name" className="pt-10 pb-14 md:pt-20 md:pb-20">
+    <section id="home" aria-labelledby="hero-name" className="pt-6 pb-14 md:pt-20 md:pb-20">
       <Container>
-        <div className="grid grid-cols-12 items-center gap-y-6 md:gap-x-10">
-          <Reveal immediate className="relative col-span-5 aspect-[4/5] w-28 overflow-hidden rounded-card border border-border bg-surface sm:w-36 md:order-2 md:col-span-5 md:w-full">
-            <Image
-              src="/images/profile.jpg"
-              alt={h.portraitAlt}
-              fill
-              priority
-              sizes="(min-width: 1120px) 440px, (min-width: 768px) 40vw, 144px"
-              className="object-cover"
-            />
-          </Reveal>
+        <div className="grid grid-cols-12 items-center gap-y-0 md:gap-x-10 md:gap-y-6">
+          <div className="relative col-span-12 md:order-2 md:col-span-5">
+            <div aria-hidden="true" className="hero-light pointer-events-none absolute -inset-8 md:-inset-14" />
+            <Reveal immediate className="portrait-frame relative isolate mx-auto aspect-[4/5] max-h-[56vh] w-full overflow-hidden rounded-card border border-border bg-surface md:max-h-none">
+              <Image
+                src="/images/profile.jpg"
+                alt={h.portraitAlt}
+                fill
+                priority
+                sizes="(min-width: 1120px) 440px, (min-width: 768px) 40vw, 100vw"
+                className="object-cover object-top saturate-[0.9] contrast-[1.03]"
+              />
+              <span aria-hidden="true" className="portrait-tint absolute inset-0" />
+              <span aria-hidden="true" className="portrait-fade absolute inset-0" />
+            </Reveal>
+          </div>
 
-          <div className="col-span-12 min-w-0 md:order-1 md:col-span-7">
+          <div className="relative z-10 col-span-12 -mt-16 min-w-0 md:order-1 md:col-span-7 md:mt-0">
             <Reveal immediate stagger={0}>
               <h1
                 id="hero-name"
-                className="text-[clamp(2.75rem,6vw,4.5rem)] font-semibold leading-[1.02] tracking-tight text-foreground"
+                className="text-[clamp(3rem,9vw,3.75rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground md:text-[clamp(3.75rem,7.2vw,6rem)] rtl:tracking-normal"
               >
                 {h.name}
               </h1>
             </Reveal>
             <Reveal immediate stagger={1}>
-              <p className="mt-3 text-xl text-muted">
+              <p className="mt-4 text-xl text-muted">
                 <span className="text-foreground">{h.role}</span>
                 <span className="mx-2" aria-hidden="true">·</span>
                 <span className="text-base">{h.location}</span>
@@ -76,7 +81,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <Reveal immediate delay={0.4} className="mt-12 md:mt-16">
+        <Reveal immediate delay={0.4} className="mt-12 md:mt-20">
           <ProofStrip items={h.proof} />
         </Reveal>
       </Container>

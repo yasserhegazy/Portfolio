@@ -445,6 +445,7 @@ export const ar: TranslationType = {
   },
   footer: {
     copyright: '© 2026 ياسر حجازي',
+    top: 'العودة للأعلى',
     source: 'الشيفرة',
     linkedin: 'LinkedIn',
     github: 'GitHub',

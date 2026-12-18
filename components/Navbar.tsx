@@ -93,7 +93,7 @@ export default function Navbar() {
                 href={`#${l.id}`}
                 aria-current={isActive ? 'true' : undefined}
                 className={`rounded-full px-3 py-2 text-sm transition-colors duration-200 ease-out ${focusRing} ${
-                  isActive ? 'text-foreground' : 'text-muted hover:text-foreground'
+                  isActive ? 'bg-surface text-foreground' : 'text-muted hover:text-foreground'
                 }`}
               >
                 {l.label}

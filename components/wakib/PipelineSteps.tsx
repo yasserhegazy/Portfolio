@@ -1,52 +1,71 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+import './pipeline.css';
 
 type Step = { key: string; label: string; desc: string };
 
-/** Static pipeline as an ordered list. Connectors carry `pipeline-path` for a later draw-on-scroll polish. */
+/**
+ * Pipeline as an ordered list. Mobile: horizontal scroll-snap strip of compact chips.
+ * Desktop: 6 columns. Connector segments draw once when the list enters view
+ * (IntersectionObserver + transform scaleX only).
+ */
 export default function PipelineSteps({ steps, title }: { steps: Step[]; title: string }) {
+  const ref = useRef<HTMLOListElement>(null);
+  const [drawn, setDrawn] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setDrawn(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setDrawn(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.4 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <ol aria-label={title} className="grid gap-0 md:grid-cols-6 md:gap-4">
-      {steps.map((s, i) => {
-        const last = i === steps.length - 1;
-        return (
-          <li key={s.key} className="relative flex gap-4 pb-8 last:pb-0 md:block md:pb-0">
-            <span
-              aria-hidden="true"
-              className="tabular relative z-10 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-background font-mono text-xs text-accent"
+    <div className="pipe-scroll -mx-5 scroll-px-5 sm:scroll-px-8 overflow-x-auto px-5 pb-3 sm:-mx-8 sm:px-8 md:mx-0 md:overflow-visible md:p-0">
+      <ol
+        ref={ref}
+        aria-label={title}
+        data-drawn={drawn}
+        className="pipe-list flex w-max gap-3 md:grid md:w-full md:grid-cols-6 md:gap-4"
+      >
+        {steps.map((s, i) => {
+          const last = i === steps.length - 1;
+          return (
+            <li
+              key={s.key}
+              style={{ '--i': i } as React.CSSProperties}
+              className="pipe-li relative w-[10.5rem] shrink-0 md:w-auto"
             >
-              {i + 1}
-            </span>
+              <span
+                aria-hidden="true"
+                className="pipe-node tabular relative z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background font-mono text-xs text-accent"
+              >
+                {i + 1}
+              </span>
+              {!last && <span aria-hidden="true" className="pipe-seg" />}
 
-            {!last && (
-              <>
-                {/* mobile: vertical connector */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 2 100"
-                  preserveAspectRatio="none"
-                  className="absolute start-[13px] top-9 h-[calc(100%-2.25rem)] w-[2px] text-border md:hidden"
-                >
-                  <path className="pipeline-path" d="M1 0V100" stroke="currentColor" strokeWidth="1.5" fill="none" vectorEffect="non-scaling-stroke" />
-                </svg>
-                {/* desktop: horizontal connector to the next node */}
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 100 2"
-                  preserveAspectRatio="none"
-                  className="absolute top-[13px] start-9 hidden h-[2px] w-[calc(100%-2.25rem+1rem)] text-border md:block"
-                >
-                  <path className="pipeline-path" d="M0 1H100" stroke="currentColor" strokeWidth="1.5" fill="none" vectorEffect="non-scaling-stroke" />
-                </svg>
-              </>
-            )}
-
-            <div className="md:mt-4">
-              <p className="font-medium text-foreground">{s.label}</p>
-              <p className="mt-1 text-sm leading-relaxed text-muted">{s.desc}</p>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+              <div className="mt-3 rounded-card border border-border bg-surface/60 p-3 md:border-0 md:bg-transparent md:p-0">
+                <p className="font-medium leading-snug text-foreground">{s.label}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-muted md:text-sm">{s.desc}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }

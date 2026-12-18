@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations';
@@ -9,6 +9,7 @@ import Reveal from '@/components/ui/Reveal';
 import WorkCard from '@/components/work/WorkCard';
 import WorkModal from '@/components/work/WorkModal';
 import MoreProjects from '@/components/work/MoreProjects';
+import '@/components/work/work.css';
 
 export default function Projects() {
   const { language } = useLanguage();
@@ -28,8 +29,33 @@ export default function Projects() {
     requestAnimationFrame(() => openerRef.current?.focus());
   }, []);
 
-  const wideItem = w.items.find((i) => i.wide);
-  const rest = w.items.filter((i) => !i.wide);
+  // wide item first, then the rest (keeps the desktop bento order)
+  const items = [...w.items.filter((i) => i.wide), ...w.items.filter((i) => !i.wide)];
+  const trackRef = useRef<HTMLUListElement | null>(null);
+  const [current, setCurrent] = useState(0);
+
+  // track the snapped card with IntersectionObserver (no scroll listeners)
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || typeof IntersectionObserver === 'undefined') return;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setCurrent(slides.indexOf(e.target as HTMLElement));
+        }
+      },
+      { root: track, threshold: 0.6 },
+    );
+    slides.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, [items.length]);
+
+  const goTo = (i: number) => {
+    const el = trackRef.current?.children[i] as HTMLElement | undefined;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'start', block: 'nearest' });
+  };
   const active = w.items.find((i) => i.id === openId);
 
   return (
@@ -41,18 +67,33 @@ export default function Projects() {
         <p className="mt-3 text-lg text-muted">{w.subtitle}</p>
       </div>
 
-      <div className="grid gap-5 md:grid-cols-2 md:gap-6">
-        {wideItem && (
-          <Reveal className="md:col-span-2">
-            <WorkCard item={wideItem} viewLabel={w.viewProject} onOpen={(el) => open(wideItem.id, el)} />
-          </Reveal>
-        )}
-        {rest.map((item, i) => (
-          <Reveal key={item.id} stagger={i} className={i === 0 ? 'md:col-span-1' : ''}>
-            <WorkCard item={item} viewLabel={w.viewProject} onOpen={(el) => open(item.id, el)} />
-          </Reveal>
-        ))}
-      </div>
+      <Reveal>
+        <ul ref={trackRef} className="work-track">
+          {items.map((item, i) => (
+            <li
+              key={item.id}
+              className={`work-slide ${item.wide ? 'work-slide--wide' : ''} ${i === items.length - 1 && !item.wide ? 'work-slide--last' : ''}`}
+            >
+              <WorkCard item={item} viewLabel={w.viewProject} onOpen={(el) => open(item.id, el)} />
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-4 flex items-center justify-center gap-0.5 md:hidden">
+          {items.map((item, i) => (
+            <button
+              key={item.id}
+              type="button"
+              className="work-dot"
+              aria-label={item.title}
+              aria-current={i === current}
+              onClick={() => goTo(i)}
+            >
+              <span />
+            </button>
+          ))}
+        </div>
+      </Reveal>
 
       <MoreProjects copy={w} />
 

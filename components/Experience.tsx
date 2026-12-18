@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -8,6 +8,7 @@ import { translations } from '@/translations';
 import Section from '@/components/ui/Section';
 import Reveal from '@/components/ui/Reveal';
 import CompanyMark from '@/components/experience/CompanyMark';
+import '@/components/experience/experience.css';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -16,6 +17,12 @@ export default function Experience() {
   const t = translations[language].experience;
   const reduce = useReducedMotion();
   const [open, setOpen] = useState<string | null>(null);
+
+  // Desktop: first row open by default. Mobile stays collapsed.
+  useEffect(() => {
+    if (window.matchMedia('(min-width: 768px)').matches) setOpen(t.jobs[0]?.id ?? null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <Section id="experience" labelledBy="experience-title">
@@ -38,15 +45,16 @@ export default function Experience() {
                   if (typeof window !== 'undefined' && window.getSelection()?.toString()) return;
                   setOpen(isOpen ? null : job.id);
                 }}
-                className="group grid cursor-pointer gap-4 rounded-card px-3 py-6 transition-colors duration-200 ease-out hover:bg-surface active:bg-surface/70 md:-mx-3 md:grid-cols-12 md:gap-10"
+                data-open={isOpen}
+                className="exp-row group relative grid cursor-pointer gap-4 rounded-card px-3 py-5 transition-colors duration-200 ease-out hover:bg-surface active:bg-surface/70 md:-mx-3 md:grid-cols-12 md:gap-10 md:py-6"
               >
                 <div className="md:col-span-4">
                   <div className="flex items-center gap-3">
                     <CompanyMark id={job.logo} name={job.company} />
-                    <span className="font-medium text-foreground">{job.company}</span>
+                    <span className="text-lg font-semibold text-foreground">{job.company}</span>
                   </div>
-                  <p className="mt-2 text-sm text-muted">{job.dates}</p>
-                  <p className="mt-0.5 text-sm text-muted">
+                  <p className="mt-2 text-sm text-muted md:ms-[52px] md:mt-1">{job.dates}</p>
+                  <p className="mt-0.5 hidden text-sm text-muted md:ms-[52px] md:block">
                     {job.type} · {job.mode}
                   </p>
                 </div>
@@ -74,20 +82,20 @@ export default function Experience() {
                       />
                     </button>
                   </h3>
-                  <p className="mt-2 text-xl leading-snug text-foreground">
-                    <span dir="ltr" className="tabular inline-block font-mono font-medium text-accent">
+                  <p className="mt-2 text-lg leading-snug text-foreground md:text-xl">
+                    <span dir="ltr" className="tabular relative inline-block font-mono text-2xl font-semibold text-accent md:text-3xl">
                       {job.outcome.metric}
+                      <m.span
+                        aria-hidden="true"
+                        initial={reduce ? false : { scaleX: 0 }}
+                        whileInView={{ scaleX: 1 }}
+                        viewport={{ once: true, amount: 1 }}
+                        transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
+                        className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full bg-accent"
+                      />
                     </span>{' '}
                     {job.outcome.text}
                   </p>
-                  <ul className="mt-4 space-y-2">
-                    {job.bullets.map((b) => (
-                      <li key={b} className="max-w-body text-[15px] leading-relaxed text-muted">
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-4 text-sm text-muted">{job.stack}</p>
                 </div>
               </div>
 
@@ -104,13 +112,26 @@ export default function Experience() {
                     transition={reduce ? { duration: 0 } : { duration: 0.35, ease: EASE }}
                     className="overflow-hidden md:grid md:grid-cols-12 md:gap-10"
                   >
-                    <ul className="space-y-3 px-3 pb-6 md:col-span-8 md:col-start-5">
+                    <div className="px-3 pb-6 md:col-span-8 md:col-start-5">
+                    <p className="mb-4 text-sm text-muted md:hidden">
+                      {job.type} · {job.mode}
+                    </p>
+                    <ul className="space-y-2">
+                      {job.bullets.map((b) => (
+                        <li key={b} className="max-w-body text-[15px] leading-relaxed text-foreground">
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                    <ul className="mt-3 space-y-3 border-t border-border pt-3">
                       {job.details.map((d) => (
                         <li key={d} className="max-w-body text-[15px] leading-relaxed text-muted">
                           {d}
                         </li>
                       ))}
                     </ul>
+                    <p className="mt-4 text-sm text-muted">{job.stack}</p>
+                    </div>
                   </m.div>
                 )}
               </AnimatePresence>

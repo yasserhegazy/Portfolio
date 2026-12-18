@@ -5,6 +5,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations';
 import Section from '@/components/ui/Section';
 import Reveal from '@/components/ui/Reveal';
+import TestimonialCarousel from '@/components/testimonials/TestimonialCarousel';
 
 export default function Testimonials() {
   const { language } = useLanguage();
@@ -18,26 +19,12 @@ export default function Testimonials() {
         </h2>
       </Reveal>
 
-      <div className="mt-12 grid gap-12 md:grid-cols-3 md:gap-10">
-        {t.items.map((item, i) => (
-          <Reveal key={item.name} stagger={i}>
-            <figure className="flex h-full flex-col">
-              <blockquote className="text-[15px] leading-relaxed text-foreground">
-                <p>
-                  <span aria-hidden="true">{'\u201C'}</span>
-                  {item.quote}
-                  <span aria-hidden="true">{'\u201D'}</span>
-                </p>
-              </blockquote>
-              <figcaption className="mt-5 text-sm">
-                <span className="block font-medium text-foreground">{item.name}</span>
-                <span className="block text-muted">{item.role}</span>
-                <span className="block text-muted">{item.company}</span>
-              </figcaption>
-            </figure>
-          </Reveal>
-        ))}
-      </div>
+      <Reveal className="mt-10 md:mt-12" delay={0.1}>
+        <TestimonialCarousel
+          items={t.items}
+          dotLabel={(i, total) => `${t.title} ${i + 1} / ${total}`}
+        />
+      </Reveal>
     </Section>
   );
 }

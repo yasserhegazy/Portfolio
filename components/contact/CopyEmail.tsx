@@ -31,18 +31,18 @@ export default function CopyEmail({ email, copyLabel, copiedLabel }: CopyEmailPr
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3">
       <a
         href={`mailto:${email}`}
         dir="ltr"
-        className="[overflow-wrap:anywhere] rounded-sm text-xl font-semibold tracking-tight text-foreground underline-offset-8 transition-colors duration-200 ease-out hover:text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-2xl lg:text-[1.75rem]"
+        className="whitespace-nowrap rounded-sm text-[clamp(0.95rem,4.8vw,1.25rem)] font-semibold tracking-tight text-foreground underline-offset-8 transition-colors duration-200 ease-out hover:text-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-2xl xl:text-[1.75rem]"
       >
         {email}
       </a>
       <button
         type="button"
         onClick={copy}
-        className="inline-flex h-9 items-center gap-2 rounded-full border border-border px-4 text-sm text-foreground transition-[border-color,transform] duration-200 ease-out hover:border-muted active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-background px-4 text-sm text-foreground transition-[border-color,transform] duration-200 ease-out hover:border-muted active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {copied ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
         {copyLabel}

@@ -443,6 +443,7 @@ export const en = {
   },
   footer: {
     copyright: '© 2026 Yasser Hegazy',
+    top: 'Back to top',
     source: 'Source',
     linkedin: 'LinkedIn',
     github: 'GitHub',
