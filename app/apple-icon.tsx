@@ -9,7 +9,7 @@ export default function Icon() {
       <div
         style={{
           width: '100%', height: '100%', display: 'flex', alignItems: 'center',
-          justifyContent: 'center', background: '#0B0D10', color: '#2DD4BF',
+          justifyContent: 'center', background: '#0A0E17', color: '#60A5FA',
           fontSize: 81, fontWeight: 700, fontFamily: 'sans-serif',
         }}
       >

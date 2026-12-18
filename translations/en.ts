@@ -22,9 +22,9 @@ export const en = {
     portraitAlt: 'Portrait of Yasser Hegazy',
     links: { linkedin: 'LinkedIn', github: 'GitHub', email: 'Email' },
     proof: [
-      { value: '1,000+', label: 'daily users' },
-      { value: '~49%', label: 'AWS savings found' },
-      { value: '~93%', label: 'storage cut' },
+      { value: '1,000+', label: 'daily users', source: 'on WAKIB.ai' },
+      { value: '~49%', label: 'AWS cost savings found', source: 'at DogLibre' },
+      { value: '~93%', label: 'less image storage', source: 'on WAKIB.ai' },
     ],
   },
   experience: {
@@ -180,7 +180,7 @@ export const en = {
       'Self-healing background jobs: durable queues, retries, recovery workers and alerts.',
     ],
     results: [
-      { value: '1,000+', label: 'daily users' },
+      { value: '1,000+', label: 'daily users', source: 'on WAKIB.ai' },
       { value: '~93%', label: 'less image storage' },
     ],
     pipelineTitle: 'Generation pipeline',

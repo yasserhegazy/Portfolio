@@ -5,35 +5,35 @@
 /*
  * Precise Dark tokens. Dark is the default (:root); light overrides on html.light.
  * Kept outside @layer so the runtime-added theme class is never purged.
- * One accent hue (teal) in two tones per theme.
+ * One accent hue (blue) in two tones per theme, on cool navy neutrals.
  */
 :root {
   color-scheme: dark;
-  --background: #0b0d10;
-  --surface: #13161b;
-  --border: #1f242c;
-  --foreground: #e6e8eb;
-  --muted: #8b93a1;
+  --background: #0a0e17;
+  --surface: #111725;
+  --border: #1d2535;
+  --foreground: #e6eaf2;
+  --muted: #8b95a8;
   /* links, focus, accent numbers */
-  --accent: #2dd4bf;
+  --accent: #60a5fa;
   /* filled button */
-  --btn: #14b8a6;
-  --btn-hover: #2dd4bf;
-  --btn-fg: #0b0d10;
+  --btn: #3b82f6;
+  --btn-hover: #60a5fa;
+  --btn-fg: #0a0e17;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --grain-opacity: 0.03;
 }
 
 :root.light {
   color-scheme: light;
-  --background: #fafaf9;
+  --background: #f8fafc;
   --surface: #ffffff;
-  --border: #e4e4e7;
-  --foreground: #111214;
-  --muted: #52525b;
-  --accent: #0f766e;
-  --btn: #0f766e;
-  --btn-hover: #115e59;
+  --border: #e2e8f0;
+  --foreground: #0f172a;
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --btn: #1d4ed8;
+  --btn-hover: #1e40af;
   --btn-fg: #ffffff;
 }
 
@@ -130,7 +130,7 @@
     --border: #d4d4d8;
     --foreground: #111214;
     --muted: #3f3f46;
-    --accent: #0f766e;
+    --accent: #1d4ed8;
   }
   html,
   body {
@@ -194,7 +194,7 @@ body::after {
   display: none;
 }
 
-/* Hero portrait: natural tones, faint teal cast, static soft light behind it. */
+/* Hero portrait: natural tones, faint blue cast, static soft light behind it. */
 .hero-light {
   background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 20%, transparent), transparent 100%);
   opacity: 0.55;
@@ -219,4 +219,18 @@ body::after {
   .portrait-fade {
     background: linear-gradient(to top, color-mix(in srgb, var(--background) 55%, transparent) 0%, transparent 35%);
   }
+}
+
+/* Hero proof band: one hairline of accent light along the top edge. */
+.proof-band::before {
+  content: '';
+  position: absolute;
+  inset-inline: 10%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 70%, transparent), transparent);
+  pointer-events: none;
+}
+.proof-band {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, transparent), transparent 70%);
 }

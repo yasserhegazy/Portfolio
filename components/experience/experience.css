@@ -1,4 +1,4 @@
-/* Experience monogram: teal-tinted square */
+/* Experience monogram: accent-tinted square */
 .co-mark {
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);

@@ -24,9 +24,9 @@ export const ar: TranslationType = {
     portraitAlt: 'صورة ياسر حجازي',
     links: { linkedin: 'LinkedIn', github: 'GitHub', email: 'البريد' },
     proof: [
-      { value: '1,000+', label: 'مستخدم يوميًا' },
-      { value: '~49%', label: 'توفير في AWS' },
-      { value: '~93%', label: 'خفض في التخزين' },
+      { value: '1,000+', label: 'مستخدم يوميًا', source: 'على WAKIB.ai' },
+      { value: '~49%', label: 'توفير في تكلفة AWS', source: 'في DogLibre' },
+      { value: '~93%', label: 'خفض في تخزين الصور', source: 'على WAKIB.ai' },
     ],
   },
   experience: {
@@ -182,7 +182,7 @@ export const ar: TranslationType = {
       'مهام خلفية ذاتية الإصلاح: طوابير دائمة ومحاولات إعادة وعمّال استرداد وتنبيهات.',
     ],
     results: [
-      { value: '1,000+', label: 'مستخدم يوميًا' },
+      { value: '1,000+', label: 'مستخدم يوميًا', source: 'على WAKIB.ai' },
       { value: '~93%', label: 'أقل في تخزين الصور' },
     ],
     pipelineTitle: 'خط التوليد',

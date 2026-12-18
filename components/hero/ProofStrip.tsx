@@ -1,11 +1,15 @@
 'use client';
 
+import { HardDrive, TrendingDown, Users } from 'lucide-react';
 import CountUp from '@/components/ui/CountUp';
 
 interface ProofItem {
   value: string;
   label: string;
+  source?: string;
 }
+
+const ICONS = [Users, TrendingDown, HardDrive];
 
 /** Splits '~49%' / '1,000+' into prefix, number, suffix. */
 function parse(value: string) {
@@ -16,24 +20,45 @@ function parse(value: string) {
   return { prefix: m[1], to: num, decimals, suffix: m[3] };
 }
 
+/**
+ * Hero proof band: three verified outcomes, each with where it happened.
+ * The number leads; prefix/suffix are set smaller so the figure reads first.
+ */
 export default function ProofStrip({ items }: { items: readonly ProofItem[] }) {
   return (
-    <dl className="grid grid-cols-3 divide-x divide-border overflow-hidden rounded-card border border-border bg-surface rtl:divide-x-reverse">
-      {items.map((item) => {
+    <ul className="proof-band relative grid grid-cols-1 overflow-hidden rounded-[20px] border border-border bg-surface sm:grid-cols-3">
+      {items.map((item, i) => {
         const p = parse(item.value);
+        const Icon = ICONS[i % ICONS.length];
         return (
-          <div key={item.label} className="flex flex-col gap-1 px-3 py-4 sm:px-8 sm:py-7">
-            <dt className="order-2 text-xs leading-snug text-muted sm:text-[13px]">{item.label}</dt>
-            <dd className="order-1 font-mono text-2xl font-medium sm:text-5xl leading-none text-accent tabular">
-              {p ? (
-                <CountUp to={p.to} prefix={p.prefix} suffix={p.suffix} decimals={p.decimals} />
-              ) : (
-                item.value
-              )}
-            </dd>
-          </div>
+          <li
+            key={item.label}
+            className="proof-cell group relative flex items-center gap-4 px-5 py-4 sm:flex-col sm:items-start sm:gap-5 sm:px-8 sm:py-8 [&:not(:first-child)]:border-t [&:not(:first-child)]:border-border sm:[&:not(:first-child)]:border-t-0 sm:[&:not(:first-child)]:border-s"
+          >
+            <span
+              aria-hidden="true"
+              className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[color-mix(in_srgb,var(--accent)_30%,transparent)] bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] text-accent sm:size-11"
+            >
+              <Icon className="size-[18px]" strokeWidth={1.75} />
+            </span>
+            <div className="flex min-w-0 flex-col">
+              <p className="order-1 flex w-fit self-start items-baseline font-mono font-semibold leading-none tracking-tight text-foreground tabular" dir="ltr">
+                {p ? (
+                  <>
+                    {p.prefix && <span className="me-0.5 text-2xl text-accent sm:text-[2rem]">{p.prefix}</span>}
+                    <CountUp to={p.to} decimals={p.decimals} className="text-3xl sm:text-[3.25rem]" />
+                    {p.suffix && <span className="ms-0.5 text-2xl text-accent sm:text-[2rem]">{p.suffix}</span>}
+                  </>
+                ) : (
+                  <span className="text-3xl sm:text-[3.25rem]">{item.value}</span>
+                )}
+              </p>
+              <p className="order-2 mt-2 text-sm font-medium text-foreground sm:mt-3 sm:text-[15px]">{item.label}</p>
+              {item.source && <p className="order-3 mt-0.5 text-xs text-muted sm:text-[13px]">{item.source}</p>}
+            </div>
+          </li>
         );
       })}
-    </dl>
+    </ul>
   );
 }
