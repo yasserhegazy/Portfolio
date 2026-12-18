@@ -217,7 +217,7 @@ export const ar: TranslationType = {
         title: 'NoBound Hires',
         context: 'بُني في Alif Ventures',
         problem:
-          'لم تستطع الشركات في الخارج التوظيف في فلسطين دون كيان قانوني محلي. هذه المنصة (Employer of Record) توظّف وتدفع وتتعاقد نيابةً عنها.',
+          'تختار الشركات العالمية موظفيها في فلسطين لكنها لا تستطيع توظيفهم دون كيان محلي. تصبح NoBound صاحب العمل القانوني، بعقود ثنائية اللغة ورواتب وضرائب ودفعات محلية في مساحة عمل واحدة.',
         metric: { value: '3', label: 'بوابات حسب الدور: الشركة والموهبة والإدارة' },
         stack: 'React 19 · TanStack Start · TypeScript · Supabase · PostgreSQL',
         techStack: ['React 19', 'TanStack Start', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Playwright'],
@@ -229,9 +229,10 @@ export const ar: TranslationType = {
           'انضمام الموهبة برفع وثائق KYC والبيانات البنكية وتوقيع العقد.',
           'Supabase Postgres مع RPCs وأمان على مستوى الصف، مع اختبارات unit وpgTAP وPlaywright E2E.',
         ],
-        image: '/images/projects/nobound-hires.webp',
+        image: '/images/projects/nobound-eor.webp',
+        imagePosition: 'left',
         github: null,
-        liveUrl: 'https://crossborder-hire.lovable.app/',
+        liveUrl: 'https://www.nobound.co/',
       },
       {
         id: 'bridgeai',

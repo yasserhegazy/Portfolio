@@ -215,7 +215,7 @@ export const en = {
         title: 'NoBound Hires',
         context: 'Built at Alif Ventures',
         problem:
-          'Companies abroad could not hire in Palestine without a local legal entity. This Employer of Record platform hires, pays and contracts on their behalf.',
+          'Global companies choose their people in Palestine but cannot employ them without a local entity. NoBound becomes the legal employer, with bilingual contracts, payroll, tax and local payouts in one workspace.',
         metric: { value: '3', label: 'role-gated portals: company, talent, admin' },
         stack: 'React 19 · TanStack Start · TypeScript · Supabase · PostgreSQL',
         techStack: ['React 19', 'TanStack Start', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Playwright'],
@@ -227,9 +227,10 @@ export const en = {
           'Talent onboarding with KYC upload, bank details and contract signing.',
           'Supabase Postgres with RPCs and row-level security, tested with unit, pgTAP and Playwright E2E.',
         ],
-        image: '/images/projects/nobound-hires.webp',
+        image: '/images/projects/nobound-eor.webp',
+        imagePosition: 'left',
         github: null,
-        liveUrl: 'https://crossborder-hire.lovable.app/',
+        liveUrl: 'https://www.nobound.co/',
       },
       {
         id: 'bridgeai',

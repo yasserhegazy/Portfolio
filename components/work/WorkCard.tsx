@@ -46,7 +46,7 @@ export default function WorkCard({ item, viewLabel, onOpen }: WorkCardProps) {
           alt={item.title}
           fill
           sizes={wide ? '(min-width: 1024px) 640px, (min-width: 768px) 60vw, 100vw' : '(min-width: 768px) 50vw, 100vw'}
-          className="work-card__img object-cover"
+          className={`work-card__img object-cover ${'imagePosition' in item && item.imagePosition === 'left' ? 'object-left' : ''}`}
         />
       </div>
 
