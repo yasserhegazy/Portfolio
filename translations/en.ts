@@ -418,7 +418,9 @@ export const en = {
   },
   contact: {
     title: 'Contact',
-    sentence: 'Open to AI product engineering roles. I usually reply within two days.',
+    sentence: 'Have an AI product that needs to work for real users?',
+    sentenceAccent: "Let's build it together.",
+    lead: "Tell me what you're building. I'm open to AI product engineering roles and ambitious projects, and I love hearing about hard problems.",
     email: 'yasseranahegazy@gmail.com',
     copy: 'Copy email',
     copied: 'Copied',

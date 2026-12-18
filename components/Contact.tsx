@@ -25,9 +25,10 @@ export default function Contact() {
       <div className="grid gap-14 lg:grid-cols-12 lg:gap-0">
         <Reveal className="lg:col-span-6 lg:pe-12">
           <p className="text-sm text-muted">{t.title}</p>
-          <h2 id="contact-heading" className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-foreground text-balance md:text-5xl">
-            {t.sentence}
+          <h2 id="contact-heading" className="mt-3 text-3xl font-semibold leading-[1.1] tracking-tight text-foreground text-balance md:text-5xl">
+            {t.sentence} <span className="text-accent">{t.sentenceAccent}</span>
           </h2>
+          <p className="mt-6 max-w-body text-lg leading-relaxed text-muted">{t.lead}</p>
 
           <div className="mt-10">
             <CopyEmail email={t.email} copyLabel={t.copy} copiedLabel={t.copied} />
