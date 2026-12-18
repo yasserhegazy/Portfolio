@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { translations } from '@/translations';
@@ -38,8 +39,19 @@ export default function Footer() {
         <div className="grid items-start gap-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8 lg:grid-cols-12">
           {/* About */}
           <div className="lg:col-span-5">
-            <p className="text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl">{t.hero.name}</p>
-            <p className="mt-2 text-lg text-accent">{t.hero.role}</p>
+            <div className="flex items-center gap-5">
+              <Image
+                src="/images/yasser.webp"
+                alt={f.photoAlt}
+                width={128}
+                height={128}
+                className="size-24 shrink-0 rounded-2xl border border-border object-cover sm:size-32"
+              />
+              <div className="min-w-0">
+                <p className="text-3xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-4xl">{t.hero.name}</p>
+                <p className="mt-2 text-lg text-accent">{t.hero.role}</p>
+              </div>
+            </div>
             <p className="mt-5 max-w-body leading-relaxed text-muted">{f.bio}</p>
             <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-border bg-surface px-4 py-2 text-sm text-foreground">
               {/* Real state: availability. */}

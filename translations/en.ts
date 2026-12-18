@@ -447,6 +447,7 @@ export const en = {
     success: 'Message sent. I will reply soon.',
   },
   footer: {
+    photoAlt: 'Portrait of Yasser Hegazy',
     copyright: '© 2026 Yasser Hegazy',
     bio: 'I turn messy business problems into AI products people use every day, from multi-agent pipelines to cloud cost cuts. Engineer first, always thinking about the business value.',
     status: 'Open to AI product engineering roles',

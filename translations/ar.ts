@@ -449,6 +449,7 @@ export const ar: TranslationType = {
     success: 'وصلتني رسالتك. برد عليك قريب.',
   },
   footer: {
+    photoAlt: 'صورة ياسر حجازي',
     copyright: '© 2026 ياسر حجازي',
     bio: 'باخد مشاكل بزنس معقدة وبحوّلها لمنتجات AI بيستخدمها الناس كل يوم، من multi-agent pipelines لتخفيض فاتورة الـ cloud. مهندس بالأساس، بس عيني دايمًا على القيمة اللي بتوصل للبزنس.',
     status: 'متاح لوظائف AI Product Engineering',
